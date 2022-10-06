@@ -3,7 +3,7 @@ from PyQt5 import QtWidgets
 from PyQt5.QtCore import QThread
 
 from Models.Camera.CameraWorker import CameraWorker
-from Resources.Utils import configurations_loader
+from Utils import configurations_loader
 from Views.ControlGuiBackend import ControlGui
 
 if __name__ == '__main__':

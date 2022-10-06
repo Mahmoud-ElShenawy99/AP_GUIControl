@@ -2,7 +2,7 @@ import yaml
 
 
 def configurations_loader() -> dict:
-    filename = "Resources/cfg.yml"
+    filename = "Resources/Files/cfg.yml"
     with open(filename, 'r') as yaml_file:
         data = yaml.safe_load(yaml_file)
     return data

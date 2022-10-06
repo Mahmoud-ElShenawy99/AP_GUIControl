@@ -1,7 +1,7 @@
 import cv2
 import time
 
-from Resources.Utils import configurations_loader
+from Utils import configurations_loader
 
 
 class Camera:

@@ -445,7 +445,7 @@ border: 2px solid white;</string>
                </property>
                <property name="icon">
                 <iconset>
-                 <normaloff>../resources/full-screen(1).png</normaloff>../resources/full-screen(1).png</iconset>
+                 <normaloff>../Resources/Icons/Indicators/FullScreen.png</normaloff>../Resources/Icons/Indicators/FullScreen.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -477,7 +477,7 @@ border: 2px solid white;</string>
                </property>
                <property name="icon">
                 <iconset>
-                 <normaloff>../resources/image(1).png</normaloff>../resources/image(1).png</iconset>
+                 <normaloff>../Resources/Icons/Indicators/Screenshot.png</normaloff>../Resources/Icons/Indicators/Screenshot.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -509,7 +509,7 @@ border: 2px solid white;</string>
                </property>
                <property name="icon">
                 <iconset>
-                 <normaloff>../resources/Icons/Indicators/rec.png</normaloff>../resources/Icons/Indicators/rec.png</iconset>
+                 <normaloff>../Resources/Icons/Indicators/Record.png</normaloff>../Resources/Icons/Indicators/Record.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -806,7 +806,7 @@ background-color:none;</string>
                <string/>
               </property>
               <property name="pixmap">
-               <pixmap>../resources/AP.png</pixmap>
+               <pixmap>../Resources/AP.png</pixmap>
               </property>
               <property name="scaledContents">
                <bool>true</bool>
@@ -1644,7 +1644,7 @@ border-radius:80px;</string>
                 </property>
                 <property name="icon">
                  <iconset>
-                  <normaloff>../resources/play-button.png</normaloff>../resources/play-button.png</iconset>
+                  <normaloff>../Resources/Icons/Timers/play-button.png</normaloff>../Resources/Icons/Timers/play-button.png</iconset>
                 </property>
                 <property name="iconSize">
                  <size>
@@ -1676,7 +1676,7 @@ border-radius:80px;</string>
                 </property>
                 <property name="icon">
                  <iconset>
-                  <normaloff>../resources/pause-button.png</normaloff>../resources/pause-button.png</iconset>
+                  <normaloff>../Resources/Icons/Timers/pause-button.png</normaloff>../Resources/Icons/Timers/pause-button.png</iconset>
                 </property>
                 <property name="iconSize">
                  <size>
@@ -1708,7 +1708,7 @@ border-radius:80px;</string>
                 </property>
                 <property name="icon">
                  <iconset>
-                  <normaloff>../resources/refreshing.png</normaloff>../resources/refreshing.png</iconset>
+                  <normaloff>../Resources/Icons/Timers/refreshing.png</normaloff>../Resources/Icons/Timers/refreshing.png</iconset>
                 </property>
                 <property name="iconSize">
                  <size>

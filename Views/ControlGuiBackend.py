@@ -6,7 +6,7 @@ from PyQt5.QtWidgets import QLabel
 from numpy import ndarray
 
 
-from Resources.Utils import configurations_loader
+from Utils import configurations_loader
 from Views.ControlGui import Ui_MainWindow
 
 class ControlGui(QtWidgets.QMainWindow):
