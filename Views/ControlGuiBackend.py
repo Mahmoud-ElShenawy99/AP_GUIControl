@@ -6,7 +6,7 @@ from PyQt5.QtWidgets import QLabel
 from numpy import ndarray
 
 
-from Utils import configurations_loader
+from Utils import configurations_loader, set_label_img
 from Views.ControlGui import Ui_MainWindow
 
 class ControlGui(QtWidgets.QMainWindow):
@@ -54,15 +54,8 @@ class ControlGui(QtWidgets.QMainWindow):
 
     @pyqtSlot(ndarray, str)
     def receive_frame(self, frame, cam_name):
-        frame_og = frame.copy()
-
-        h, w, c = frame.shape
-        bytes_per_line = c * w
-        frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-        q_img = QImage(frame.data, w, h, bytes_per_line, QImage.Format_RGB888)
         label: 'QLabel' = self.camMap[cam_name]
-        p = q_img.scaled(label.size(), QtCore.Qt.KeepAspectRatio)
-        label.setPixmap(QPixmap(p))
+        set_label_img(frame, label)
 
     @pyqtSlot(str)
     def disconnect_cam(self, cam_name: str):

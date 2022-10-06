@@ -3,6 +3,7 @@ from PyQt5 import QtWidgets
 from PyQt5.QtCore import QThread
 
 from Models.Camera.CameraWorker import CameraWorker
+from Resources.Files.ICONS import ICONS
 from Utils import configurations_loader
 from Views.ControlGuiBackend import ControlGui
 
@@ -11,9 +12,9 @@ if __name__ == '__main__':
     cfg = configurations_loader()
 
     ui = ControlGui()
-
     cams = cfg.get("Cameras")
     cam_workers = list()
+
 
     if cams['plan'].get("Enabled"):
         cam1_thread = QThread()

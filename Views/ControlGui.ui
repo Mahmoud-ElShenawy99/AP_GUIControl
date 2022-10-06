@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1500</width>
-    <height>893</height>
+    <height>898</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -1563,7 +1563,7 @@ border-radius:90px; </string>
               <enum>QFrame::Raised</enum>
              </property>
             </widget>
-            <widget class="QFrame" name="container">
+            <widget class="QFrame" name="timerFrame">
              <property name="geometry">
               <rect>
                <x>30</x>
@@ -1620,7 +1620,7 @@ border-radius:80px;</string>
                <number>4</number>
               </property>
               <item row="2" column="1">
-               <widget class="QPushButton" name="playButton">
+               <widget class="QPushButton" name="timerPlayButton">
                 <property name="enabled">
                  <bool>false</bool>
                 </property>
@@ -1655,7 +1655,7 @@ border-radius:80px;</string>
                </widget>
               </item>
               <item row="1" column="2">
-               <widget class="QPushButton" name="pushButton_6">
+               <widget class="QPushButton" name="timerPauseButton">
                 <property name="minimumSize">
                  <size>
                   <width>48</width>
@@ -1687,7 +1687,7 @@ border-radius:80px;</string>
                </widget>
               </item>
               <item row="1" column="0">
-               <widget class="QPushButton" name="refreshButton">
+               <widget class="QPushButton" name="timerRestartButton">
                 <property name="minimumSize">
                  <size>
                   <width>48</width>
@@ -1719,7 +1719,7 @@ border-radius:80px;</string>
                </widget>
               </item>
               <item row="0" column="0" colspan="4">
-               <widget class="QLabel" name="label_27">
+               <widget class="QLabel" name="timerNumberLabel">
                 <property name="minimumSize">
                  <size>
                   <width>133</width>
@@ -1756,7 +1756,7 @@ background-color: none;</string>
             </widget>
             <zorder>circularProgress_2</zorder>
             <zorder>circularBg</zorder>
-            <zorder>container</zorder>
+            <zorder>timerFrame</zorder>
            </widget>
           </item>
           <item>
@@ -1867,7 +1867,7 @@ border-radius:65px; </string>
                  <enum>QFrame::Raised</enum>
                 </property>
                </widget>
-               <widget class="QFrame" name="container_4">
+               <widget class="QFrame" name="speedFrame">
                 <property name="geometry">
                  <rect>
                   <x>20</x>
@@ -1900,7 +1900,7 @@ border-radius:55px;</string>
                 </property>
                 <layout class="QGridLayout" name="gridLayout_2">
                  <item row="0" column="0">
-                  <widget class="QLabel" name="label_22">
+                  <widget class="QLabel" name="speedNameLabel">
                    <property name="minimumSize">
                     <size>
                      <width>61</width>
@@ -1935,7 +1935,7 @@ color: rgb(255, 255, 255);</string>
                   </widget>
                  </item>
                  <item row="1" column="0">
-                  <widget class="QLCDNumber" name="lcdNumber_3">
+                  <widget class="QLCDNumber" name="speedNumberLabel">
                    <property name="maximumSize">
                     <size>
                      <width>64</width>
@@ -1952,7 +1952,7 @@ border-color:none;</string>
                </widget>
                <zorder>circularProgress_4</zorder>
                <zorder>circularBg_4</zorder>
-               <zorder>container_4</zorder>
+               <zorder>speedFrame</zorder>
               </widget>
              </item>
              <item>
@@ -2050,7 +2050,7 @@ border-radius:65px; </string>
                  <enum>QFrame::Raised</enum>
                 </property>
                </widget>
-               <widget class="QFrame" name="container_3">
+               <widget class="QFrame" name="depthFrame">
                 <property name="enabled">
                  <bool>true</bool>
                 </property>
@@ -2086,7 +2086,7 @@ border-radius:55px;</string>
                 </property>
                 <layout class="QGridLayout" name="gridLayout">
                  <item row="0" column="0">
-                  <widget class="QLabel" name="label_21">
+                  <widget class="QLabel" name="depthNameLabel">
                    <property name="minimumSize">
                     <size>
                      <width>61</width>
@@ -2113,7 +2113,7 @@ color: rgb(255, 255, 255);
 border-color:none;</string>
                    </property>
                    <property name="text">
-                    <string>SPEED</string>
+                    <string>Depth</string>
                    </property>
                    <property name="alignment">
                     <set>Qt::AlignCenter</set>
@@ -2121,7 +2121,7 @@ border-color:none;</string>
                   </widget>
                  </item>
                  <item row="1" column="0">
-                  <widget class="QLCDNumber" name="lcdNumber_2">
+                  <widget class="QLCDNumber" name="depthNumberLabel">
                    <property name="maximumSize">
                     <size>
                      <width>64</width>
@@ -2135,12 +2135,12 @@ border-color:none;</string>
                   </widget>
                  </item>
                 </layout>
-                <zorder>lcdNumber_2</zorder>
-                <zorder>label_21</zorder>
+                <zorder>depthNumberLabel</zorder>
+                <zorder>depthNameLabel</zorder>
                </widget>
                <zorder>circularProgress_3</zorder>
                <zorder>circularBg_3</zorder>
-               <zorder>container_3</zorder>
+               <zorder>depthFrame</zorder>
               </widget>
              </item>
             </layout>

@@ -12,40 +12,52 @@ RECORD_COLOR = QColor(255, 0, 0)
 
 
 class ICONS(Enum):
-    LOGO = ("resources/AP.png", 'white')
+    LOGO = ("Resources/AP.png", 'white')
     # Movement
-    CLOCKWISE = ("resources/Icons/Movement/Clockwise.png", 'white')
-    ANTICLOCKWISE = ("resources/Icons/Movement/Anticlockwise.png", 'white')
-    FORWARD = ("resources/Icons/Movement/Forward.png", 'white')
-    BACKWARD = ("resources/Icons/Movement/Backward.png", 'white')
-    UP = ("resources/Icons/Movement/Up.png", 'white')
-    DOWN = ("resources/Icons/Movement/Down.png", 'white')
-    LEFT = ("resources/Icons/Movement/Left.png", 'white')
-    RIGHT = ("resources/Icons/Movement/Right.png", 'white')
+    CLOCKWISE = ("Resources/Icons/Movement/Clockwise.png", 'white')
+    ANTICLOCKWISE = ("Resources/Icons/Movement/Anticlockwise.png", 'white')
+    FORWARD = ("Resources/Icons/Movement/Forward.png", 'white')
+    BACKWARD = ("Resources/Icons/Movement/Backward.png", 'white')
+    UP = ("Resources/Icons/Movement/Up.png", 'white')
+    DOWN = ("Resources/Icons/Movement/Down.png", 'white')
+    LEFT = ("Resources/Icons/Movement/Left.png", 'white')
+    RIGHT = ("Resources/Icons/Movement/Right.png", 'white')
     # Indicators
-    CONTROLLER = ("resources/Icons/Indicators/Joystick.png", 'white')
-    CAMERA = ("resources/Icons/Indicators/NoCamera.png", 'white')
-    USB = ("resources/Icons/Indicators/USB.png", 'white')
-    RECORD = ("resources/rec(1).png", 'white')
+    CONTROLLER = ("Resources/Icons/Indicators/Joystick.png", 'white')
+    CAMERA = ("Resources/Icons/Indicators/NoCamera.png", 'white')
+    USB = ("Resources/Icons/Indicators/USB.png", 'white')
+    RECORD = ("Resources/Icons/Indicators/Record.png", 'white')
+    SCREENSHOT = ("Resources/Icons/Indicators/Screenshot.png", 'white')
+    FULLSCREEN = ("Resources/Icons/Indicators/FullScreen.png", 'white')
     def __init__(self, path, color):
         self.path = path
         self.color = color
         self.icon, self.mask = None, None
-        self.icon2 = QtGui.QIcon()
+
 
     @staticmethod
     def load():
-        for icon in ICONS:
-            icon.icon = QtGui.QPixmap(icon.path)
+        for icon_object in ICONS:
+            icon_object.icon = QtGui.QPixmap(icon_object.path)
             print("Loaded")
-            assert not icon.icon.isNull(), "ERROR in loading " + icon.__str__()
-            icon.mask = icon.icon.createMaskFromColor(QColor(icon.color), Qt.MaskOutColor)
+            assert not icon_object.icon.isNull(), "ERROR in loading " + icon_object.__str__()
+            icon_object.mask = icon_object.icon.createMaskFromColor(QColor(icon_object.color), Qt.MaskOutColor)
 
     def on(self, label: QLabel):
-        label.setPixmap(self.resizePixMap(self.fill(ON_COLOR), label.geometry()))
+        if isinstance(label,QLabel):
+              label.setPixmap(self.resizePixMap(self.fill(ON_COLOR), label.geometry()))
+        elif isinstance(label,QPushButton):
+            icon1 = QtGui.QIcon()
+            icon1.addPixmap(self.resizePixMap(self.fill(ON_COLOR), label.geometry()))
+            label.setIcon(icon1)
 
     def off(self, label: QLabel):
-        label.setPixmap(self.resizePixMap(self.fill(OFF_COLOR), label.geometry()))
+        if isinstance(label,QLabel):
+              label.setPixmap(self.resizePixMap(self.fill(OFF_COLOR), label.geometry()))
+        elif isinstance(label,QPushButton):
+            icon1 = QtGui.QIcon()
+            icon1.addPixmap(self.resizePixMap(self.fill(OFF_COLOR), label.geometry()))
+            label.setIcon(icon1)
 
 
 
