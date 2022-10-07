@@ -4,15 +4,12 @@ from PyQt5.QtCore import QThread
 
 from Models.Camera.CameraWorker import CameraWorker
 from Resources.Files.ICONS import ICONS
-from Utils import configurations_loader
 from Views.ControlGuiBackend import ControlGui
-
+from Resources.Files.JsonConfigFile import jsonConfigObject
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
-    cfg = configurations_loader()
-
     ui = ControlGui()
-    cams = cfg.get("Cameras")
+    cams = jsonConfigObject.get_cameras()
     cam_workers = list()
 
 
