@@ -55,6 +55,9 @@ if __name__ == '__main__':
         cam5_thread.started.connect(cam5_worker.work)
         cam5_worker.changeCamPixmap.connect(ui.receive_frame)
         cam5_thread.start()
+    ui.ui.configurationsButton.clicked.connect(ui.configurationsBackEnd.show)
+    ui.configurationsBackEnd.ui.cancelButton.clicked.connect(ui.configurationsBackEnd.close)
+
 
     ui.show()
     sys.exit(app.exec_())

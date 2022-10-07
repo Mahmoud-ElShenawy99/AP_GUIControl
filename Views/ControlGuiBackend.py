@@ -1,11 +1,10 @@
-import cv2
-from PyQt5 import QtWidgets, QtCore
+from PyQt5 import QtWidgets
 from PyQt5.QtCore import pyqtSlot, pyqtSignal
-from PyQt5.QtGui import QPixmap, QImage
+from PyQt5.QtGui import QPixmap
 from PyQt5.QtWidgets import QLabel
 from numpy import ndarray
 
-
+from Views.ConfigurationsBackend import Configurations
 from Utils import configurations_loader, set_label_img
 from Views.ControlGui import Ui_MainWindow
 
@@ -17,6 +16,7 @@ class ControlGui(QtWidgets.QMainWindow):
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.cfg = configurations_loader()
+        self.configurationsBackEnd = Configurations(self)
         # Setting Up Icons.
         self.no_camera_icon = QPixmap("Resources/Icons/NoCamera.png")
         self.ui.logoLabel.setPixmap(QPixmap("Resources/Icons/AP.png"))
