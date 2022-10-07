@@ -6,8 +6,10 @@ from numpy import ndarray
 
 from Views.ConfigurationsBackend import Configurations
 from Utils import configurations_loader, set_label_img
-from Views.ControlGui import Ui_MainWindow
 
+from Utils import  set_label_img
+from Views.ControlGui import Ui_MainWindow
+from Resources.Files.JsonConfigFile import jsonConfigObject
 class ControlGui(QtWidgets.QMainWindow):
     mission_one_signal = pyqtSignal(dict)
 
@@ -17,13 +19,14 @@ class ControlGui(QtWidgets.QMainWindow):
         self.ui.setupUi(self)
         self.cfg = configurations_loader()
         self.configurationsBackEnd = Configurations(self)
+
         # Setting Up Icons.
         self.no_camera_icon = QPixmap("Resources/Icons/NoCamera.png")
         self.ui.logoLabel.setPixmap(QPixmap("Resources/Icons/AP.png"))
 
         # { Label - Camera } Linking
 
-        cams = self.cfg.get("Cameras")
+        cams = jsonConfigObject.get_cameras()
         self.camLabels = [self.ui.mainCamLabel, self.ui.cam2Label, self.ui.cam3Label, self.ui.cam4Label, self.ui.cam5Label]
         self.camMap = {}
         self.ui.mainCamLabel.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.mainCamLabel)

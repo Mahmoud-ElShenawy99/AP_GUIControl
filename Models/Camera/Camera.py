@@ -1,14 +1,14 @@
 import cv2
 import time
 
-from Utils import configurations_loader
+from Resources.Files.JsonConfigFile import jsonConfigObject
 
 
 class Camera:
     def __init__(self, cam_name):
         self.cap = None
         self.cam_name = cam_name
-        self.address = configurations_loader().get("Cameras").get(cam_name).get("Address")
+        self.address = jsonConfigObject.get_cameras().get(cam_name).get("Address")
         self.frame_width = None
         self.frame_height = None
 

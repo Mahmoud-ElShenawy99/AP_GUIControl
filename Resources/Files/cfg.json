@@ -1,0 +1,77 @@
+{
+  "Commands": {
+    "FORWARD": "f",
+    "FORWARD_LEFT": "FORWARD_LEFT",
+    "FORWARD_RIGHT": "FORWARD_RIGHT",
+    "BACKWARD": "b",
+    "BACKWARD_LEFT": "BACKWARD_LEFT",
+    "BACKWARD_RIGHT": "BACKWARD_RIGHT",
+    "LEFT": "l",
+    "RIGHT": "r",
+    "LT": "d",
+    "RT": "u",
+    "upButton": "t",
+    "downButton": "s",
+    "leftButton": "left",
+    "rightButton": "right",
+    "upRSA": "upRSA",
+    "downRSA": "downRSA",
+    "leftRSA": "g",
+    "rightRSA": "h",
+    "Y": "E",
+    "B": "B",
+    "X": "A",
+    "A": "C",
+    "ReadDepth": "a"
+  },
+  "Cameras": {
+    "plan": {
+      "Address": 0,
+      "Enabled": true
+    },
+    "front": {
+      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
+      "Enabled": false
+    },
+    "3": {
+      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
+      "Enabled": false
+    },
+    "4": {
+      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
+      "Enabled": false
+    },
+    "5": {
+      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
+      "Enabled": false
+    }
+  },
+  "Communication": {
+    "JOYSTICK_SAMPLING_RATE": 100,
+    "SERIAL_LOOP_CHECK_RATE": 2000,
+    "DEPTH_TEMPERATURE_CHECK_RATE": 1000
+  },
+  "Thrusters": {
+    "frontLeft": "0",
+    "frontRight": "0",
+    "backLeft": "0",
+    "backRight": "1",
+    "upUp": "0",
+    "upDown": "0"
+  },
+  "PID": {
+    "HP": "10",
+    "VP": "40",
+    "PP": "70",
+    "HI": "20",
+    "VI": "50",
+    "PI": "80",
+    "HD": "30",
+    "VD": "60",
+    "PD": "90"
+  },
+  "BootLoader": {
+    "path": "alaa",
+    "ID": "samanda"
+  }
+}
