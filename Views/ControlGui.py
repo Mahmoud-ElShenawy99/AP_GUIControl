@@ -9,7 +9,7 @@
 
 
 from PyQt5 import QtCore, QtGui, QtWidgets
-
+from Resources.Files.ICONS import ICONS
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -356,9 +356,10 @@ class Ui_MainWindow(object):
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.logoLabel.sizePolicy().hasHeightForWidth())
         self.logoLabel.setSizePolicy(sizePolicy)
-        self.logoLabel.setMinimumSize(QtCore.QSize(171, 81))
-        self.logoLabel.setMaximumSize(QtCore.QSize(171, 81))
-        self.logoLabel.setStyleSheet("background-color: rgba(255, 255, 255,0);")
+        self.logoLabel.setMinimumSize(QtCore.QSize(130, 61))
+        self.logoLabel.setMaximumSize(QtCore.QSize(100, 50))
+        self.logoLabel.setStyleSheet("background-color: rgba(255, 255, 255,0);\n"
+                                         "border:none;")
         self.logoLabel.setText("")
         self.logoLabel.setPixmap(QtGui.QPixmap("Resources/AP.png"))
         self.logoLabel.setScaledContents(True)

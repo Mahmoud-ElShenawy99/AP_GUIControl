@@ -12,7 +12,7 @@ RECORD_COLOR = QColor(255, 0, 0)
 
 
 class ICONS(Enum):
-    LOGO = ("Resources/AP.png", 'white')
+    # LOGO = ("Resources/AP.png", 'white')
     # Movement
     CLOCKWISE = ("Resources/Icons/Movement/Clockwise.png", 'white')
     ANTICLOCKWISE = ("Resources/Icons/Movement/Anticlockwise.png", 'white')

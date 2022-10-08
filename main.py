@@ -9,6 +9,7 @@ from Resources.Files.JsonConfigFile import jsonConfigObject
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
     ui = ControlGui()
+    ICONS.load()
     cams = jsonConfigObject.get_cameras()
     cam_workers = list()
 
@@ -29,32 +30,34 @@ if __name__ == '__main__':
         cam2_worker.changeCamPixmap.connect(ui.receive_frame)
         cam2_thread.start()
 
-    if cams['3'].get("Enabled"):
+    if cams['cam3'].get("Enabled"):
         cam3_thread = QThread()
-        cam3_worker = CameraWorker('3')
+        cam3_worker = CameraWorker('third')
         cam3_worker.moveToThread(cam3_thread)
         cam3_thread.started.connect(cam3_worker.work)
         cam3_worker.changeCamPixmap.connect(ui.receive_frame)
         cam3_thread.start()
 
-    if cams['4'].get("Enabled"):
+    if cams['cam4'].get("Enabled"):
         cam4_thread = QThread()
-        cam4_worker = CameraWorker('4')
+        cam4_worker = CameraWorker('fourth')
         cam4_worker.moveToThread(cam4_thread)
         cam4_thread.started.connect(cam4_worker.work)
         cam4_worker.changeCamPixmap.connect(ui.receive_frame)
         cam4_thread.start()
 
-    if cams['5'].get("Enabled"):
+    if cams['cam5'].get("Enabled"):
         cam5_thread = QThread()
-        cam5_worker = CameraWorker('5')
+        cam5_worker = CameraWorker('fifth')
         cam5_worker.moveToThread(cam5_thread)
         cam5_thread.started.connect(cam5_worker.work)
         cam5_worker.changeCamPixmap.connect(ui.receive_frame)
         cam5_thread.start()
     ui.ui.configurationsButton.clicked.connect(ui.configurationsBackEnd.show)
     ui.configurationsBackEnd.ui.cancelButton.clicked.connect(ui.configurationsBackEnd.close)
-
+    ui.configurationsBackEnd.ui.okButton.clicked.connect(ui.configurationsBackEnd.modify_cameras)
+    ui.configurationsBackEnd.ui.okButton.clicked.connect(ui.configurationsBackEnd.close)
+    ui.configurationsBackEnd.ui.applyButton.clicked.connect(ui.configurationsBackEnd.modify_cameras)
 
     ui.show()
     sys.exit(app.exec_())

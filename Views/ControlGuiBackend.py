@@ -5,7 +5,7 @@ from PyQt5.QtWidgets import QLabel
 from numpy import ndarray
 
 from Views.ConfigurationsBackend import Configurations
-from Utils import configurations_loader, set_label_img
+
 
 from Utils import  set_label_img
 from Views.ControlGui import Ui_MainWindow
@@ -17,12 +17,11 @@ class ControlGui(QtWidgets.QMainWindow):
         QtWidgets.QMainWindow.__init__(self, parent)
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
-        self.cfg = configurations_loader()
         self.configurationsBackEnd = Configurations(self)
 
         # Setting Up Icons.
-        self.no_camera_icon = QPixmap("Resources/Icons/NoCamera.png")
-        self.ui.logoLabel.setPixmap(QPixmap("Resources/Icons/AP.png"))
+        self.no_camera_icon = QPixmap("Resources/Icons/Indicators/NoCamera.png")
+        self.ui.logoLabel.setPixmap(QPixmap("Resources/AP.png"))
 
         # { Label - Camera } Linking
 
