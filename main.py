@@ -6,6 +6,7 @@ from Models.Camera.CameraWorker import CameraWorker
 from Resources.Files.ICONS import ICONS
 from Views.ControlGuiBackend import ControlGui
 from Resources.Files.JsonConfigFile import jsonConfigObject
+
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
     ui = ControlGui()
@@ -53,6 +54,7 @@ if __name__ == '__main__':
         cam5_thread.started.connect(cam5_worker.work)
         cam5_worker.changeCamPixmap.connect(ui.receive_frame)
         cam5_thread.start()
+
     ui.ui.configurationsButton.clicked.connect(ui.configurationsBackEnd.show)
     ui.configurationsBackEnd.ui.cancelButton.clicked.connect(ui.configurationsBackEnd.close)
     ui.configurationsBackEnd.ui.okButton.clicked.connect(ui.configurationsBackEnd.modify_cameras)

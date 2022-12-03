@@ -21,7 +21,7 @@ class ControlGui(QtWidgets.QMainWindow):
 
         # Setting Up Icons.
         self.no_camera_icon = QPixmap("Resources/Icons/Indicators/NoCamera.png")
-        self.ui.logoLabel.setPixmap(QPixmap("Resources/AP.png"))
+        self.ui.logoLabel.setPixmap(QPixmap("Resources/pAP.png"))
 
         # { Label - Camera } Linking
 

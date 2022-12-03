@@ -39,7 +39,6 @@ class ICONS(Enum):
     def load():
         for icon_object in ICONS:
             icon_object.icon = QtGui.QPixmap(icon_object.path)
-            print("Loaded")
             assert not icon_object.icon.isNull(), "ERROR in loading " + icon_object.__str__()
             icon_object.mask = icon_object.icon.createMaskFromColor(QColor(icon_object.color), Qt.MaskOutColor)
 

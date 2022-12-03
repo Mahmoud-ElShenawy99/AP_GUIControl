@@ -39,3 +39,5 @@ class CameraWorker(QObject):
         else:
             self.cam_disconnected.emit(self.cam_name)
             self.camera.restart()
+            self.camera.initialize()
+            self.cam_name.set()
