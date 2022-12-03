@@ -17,6 +17,7 @@ class CameraWorker(QObject):
         self._fps = fps
         self._connected = True
 
+
     def work(self):
         self._timer = QTimer()
         self._timer.timeout.connect(self._do_work)
@@ -30,6 +31,11 @@ class CameraWorker(QObject):
 
     def stop(self):
         self._timer.stop()
+
+    def toggle_record(self):
+        self.camera.toggle_record()
+
+
 
     @pyqtSlot()
     def _do_work(self):

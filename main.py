@@ -1,4 +1,7 @@
+import os
 import sys
+from datetime import datetime
+
 from PyQt5 import QtWidgets
 from PyQt5.QtCore import QThread
 
@@ -13,7 +16,7 @@ if __name__ == '__main__':
     ICONS.load()
     cams = jsonConfigObject.get_cameras()
     cam_workers = list()
-
+    os.mkdir("Resources/Data/%s" % datetime.now().strftime("%d-%m-%y %H'%M'%S"))
 
     if cams['plan'].get("Enabled"):
         cam1_thread = QThread()
@@ -21,6 +24,7 @@ if __name__ == '__main__':
         cam1_worker.moveToThread(cam1_thread)
         cam1_thread.started.connect(cam1_worker.work)
         cam1_worker.changeCamPixmap.connect(ui.receive_frame)
+        ui.ui.recordButton.clicked.connect(cam1_worker.toggle_record)
         cam1_thread.start()
 
     if cams['front'].get("Enabled"):
@@ -29,6 +33,7 @@ if __name__ == '__main__':
         cam2_worker.moveToThread(cam2_thread)
         cam2_thread.started.connect(cam2_worker.work)
         cam2_worker.changeCamPixmap.connect(ui.receive_frame)
+        ui.ui.recordButton.clicked.connect(cam2_worker.toggle_record)
         cam2_thread.start()
 
     if cams['cam3'].get("Enabled"):
@@ -37,6 +42,7 @@ if __name__ == '__main__':
         cam3_worker.moveToThread(cam3_thread)
         cam3_thread.started.connect(cam3_worker.work)
         cam3_worker.changeCamPixmap.connect(ui.receive_frame)
+        ui.ui.recordButton.clicked.connect(cam3_worker.toggle_record)
         cam3_thread.start()
 
     if cams['cam4'].get("Enabled"):
@@ -45,6 +51,8 @@ if __name__ == '__main__':
         cam4_worker.moveToThread(cam4_thread)
         cam4_thread.started.connect(cam4_worker.work)
         cam4_worker.changeCamPixmap.connect(ui.receive_frame)
+        ui.ui.recordButton.clicked.connect(cam4_worker.toggle_record)
+
         cam4_thread.start()
 
     if cams['cam5'].get("Enabled"):
@@ -53,6 +61,7 @@ if __name__ == '__main__':
         cam5_worker.moveToThread(cam5_thread)
         cam5_thread.started.connect(cam5_worker.work)
         cam5_worker.changeCamPixmap.connect(ui.receive_frame)
+        ui.ui.recordButton.clicked.connect(cam5_worker.toggle_record)
         cam5_thread.start()
 
     ui.ui.configurationsButton.clicked.connect(ui.configurationsBackEnd.show)
