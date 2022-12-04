@@ -35,6 +35,8 @@ class CameraWorker(QObject):
     def toggle_record(self):
         self.camera.toggle_record()
 
+    def screenshot(self):
+        self.camera.screen_shot()
 
 
     @pyqtSlot()

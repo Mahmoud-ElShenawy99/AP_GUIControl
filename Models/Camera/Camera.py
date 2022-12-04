@@ -1,4 +1,6 @@
 import os
+from datetime import datetime
+
 import cv2
 import time
 
@@ -15,6 +17,7 @@ class Camera:
         self.fourcc = cv2.VideoWriter_fourcc(*'XVID')
         self.out=None
         self.record=False
+        self.frame=None
 
 
     def initialize(self):
@@ -23,10 +26,10 @@ class Camera:
 
     def get_frame(self):
         try:
-            ret =self.cap.read()
+            self.frame =self.cap.read()
             if self.record:
-                 self.out.write(ret[1])
-            return ret
+                 self.out.write(self.frame[1])
+            return self.frame
         except cv2.error:
             return False, None
 
@@ -40,7 +43,11 @@ class Camera:
         latest_subdir = max(all_subdirs, key=os.path.getmtime)
         self.out = cv2.VideoWriter(latest_subdir +"/"+ self.cam_name + ".mp4v", self.fourcc, 30,    (int(self.cap.get(3)), int(self.cap.get(4))))
 
-
+    def screen_shot(self):
+        if self.frame[0]:
+            all_subdirs=self.all_subdirs_of(b='Resources/Data/')
+            latest_subdir = max(all_subdirs, key=os.path.getmtime)
+            cv2.imwrite(latest_subdir+"/%s.jpg" % datetime.now().strftime("%d-%m-%y %H'%M'%S"),self.frame[1])
 
     def close(self):
         self.cap.release()
