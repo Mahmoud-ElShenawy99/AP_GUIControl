@@ -22,7 +22,6 @@ class Configurations(QDialog):
         self.ui = ConfigurationsWindow()
         self.ui.setupUi(self)
         self.cams = jsonConfigObject.get_cameras()
-        # print(self.cams[Cameras(3).name]["Address"])
         self.labels_list = [self.ui.cam1LineEdit, self.ui.cam2LineEdit, self.ui.cam3LineEdit,
                             self.ui.cam4LineEdit, self.ui.cam5LineEdit]
         self.checkbox_list = [self.ui.cam1CheckBox, self.ui.cam2CheckBox, self.ui.cam3CheckBox, self.ui.cam4CheckBox,

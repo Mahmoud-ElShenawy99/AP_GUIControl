@@ -1,23 +1,21 @@
 import os
 import sys
 from datetime import datetime
-
 from PyQt5 import QtWidgets
 from PyQt5.QtCore import QThread
-
 from Models.Camera.CameraWorker import CameraWorker
 from Resources.Files.ICONS import ICONS
 from Views.ControlGuiBackend import ControlGui
 from Resources.Files.JsonConfigFile import jsonConfigObject
 
+
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
-    ui = ControlGui()
     ICONS.load()
+    ui = ControlGui()
     cams = jsonConfigObject.get_cameras()
     cam_workers = list()
     os.mkdir("Resources/Data/%s" % datetime.now().strftime("%d-%m-%y %H'%M'%S"))
-
     if cams['plan'].get("Enabled"):
         cam1_thread = QThread()
         cam1_worker = CameraWorker('plan')

@@ -5,14 +5,13 @@ from PyQt5 import QtGui
 from PyQt5.QtCore import Qt, QRect
 from PyQt5.QtGui import QColor
 from PyQt5.QtWidgets import QLabel, QPushButton
-from PyQt5 import QtCore
 ON_COLOR = QColor(253, 191, 30)
 OFF_COLOR = QColor(255, 255, 255)
 RECORD_COLOR = QColor(255, 0, 0)
 
 
 class ICONS(Enum):
-    # LOGO = ("Resources/AP.png", 'white')
+    LOGO = ("Resources/AP.png", 'white')
     # Movement
     CLOCKWISE = ("Resources/Icons/Movement/Clockwise.png", 'white')
     ANTICLOCKWISE = ("Resources/Icons/Movement/Anticlockwise.png", 'white')
@@ -65,7 +64,7 @@ class ICONS(Enum):
             if scale:
                 label.setPixmap(self.resizePixMap(self.icon, PyQt5.QtCore.QRect(377, 13, 96, 96)))
                 print("label geometry:", label.geometry())
-                # label.geometry()
+                # label.geometry2
             else:
                 label.setPixmap(self.icon)
 

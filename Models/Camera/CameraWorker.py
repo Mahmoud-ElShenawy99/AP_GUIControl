@@ -5,8 +5,6 @@ from numpy.core.multiarray import ndarray
 from Models.Camera.Camera import Camera
 
 
-#
-
 class CameraWorker(QObject):
     changeCamPixmap = pyqtSignal(ndarray, str)  # a signal that emits a QImage.
     cam_disconnected = pyqtSignal(str)
@@ -48,4 +46,3 @@ class CameraWorker(QObject):
             self.cam_disconnected.emit(self.cam_name)
             self.camera.restart()
             self.camera.initialize()
-            self.cam_name.set()

@@ -5,14 +5,18 @@ from PyQt5.QtWidgets import QLabel
 from numpy import ndarray
 
 from Views.ConfigurationsBackend import Configurations
+from Resources.Files.ICONS import ICONS
 
 
 from Utils import  set_label_img
 from Views.ControlGui import Ui_MainWindow
 from Resources.Files.JsonConfigFile import jsonConfigObject
+
+dictt = {"horizontalMotion": "backward", "verticalMotion": "up", "Speed": 90}
+
+
 class ControlGui(QtWidgets.QMainWindow):
     mission_one_signal = pyqtSignal(dict)
-
     def __init__(self, parent=None):
         QtWidgets.QMainWindow.__init__(self, parent)
         self.ui = Ui_MainWindow()
@@ -22,9 +26,6 @@ class ControlGui(QtWidgets.QMainWindow):
         # Setting Up Icons.
         self.no_camera_icon = QPixmap("Resources/Icons/Indicators/NoCamera.png")
         self.ui.logoLabel.setPixmap(QPixmap("Resources/pAP.png"))
-
-        # { Label - Camera } Linking
-
         cams = jsonConfigObject.get_cameras()
         self.camLabels = [self.ui.mainCamLabel, self.ui.cam2Label, self.ui.cam3Label, self.ui.cam4Label, self.ui.cam5Label]
         self.camMap = {}
@@ -33,14 +34,13 @@ class ControlGui(QtWidgets.QMainWindow):
         self.ui.cam3Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam3Label)
         self.ui.cam4Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam4Label)
         self.ui.cam5Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam5Label)
-
         for cam, lbl in zip(cams, self.camLabels):
             cam = str(cam)
             self.camMap[cam] = lbl
             lbl.setObjectName(cam)
             self.disconnect_cam(cam)
 
-        print("Loaded")
+        self.show_motion(dictt)
 
     def switch_cams(self, lbl):
         main_lbl = self.ui.mainCamLabel
@@ -53,15 +53,83 @@ class ControlGui(QtWidgets.QMainWindow):
             self.camMap[main_idx] = lbl
             self.disconnect_cam(lbl_idx)
             self.disconnect_cam(main_idx)
-
     @pyqtSlot(ndarray, str)
     def receive_frame(self, frame, cam_name):
         label: 'QLabel' = self.camMap[cam_name]
         set_label_img(frame, label)
-
     @pyqtSlot(str)
     def disconnect_cam(self, cam_name: str):
         label = self.camMap[cam_name]
         label.setPixmap(self.no_camera_icon)
+    def show_motion(self,motion: dict[str, str]):
+        if(motion["horizontalMotion"]=="forward"):
+              ICONS.FORWARD.on(self.ui.forwardLabel)
+        elif(motion["horizontalMotion"]=="backward"):
+              ICONS.BACKWARD.on(self.ui.backwardLabel)
+        elif(motion["horizontalMotion"]=="right"):
+              ICONS.RIGHT.on(self.ui.rightLabel)
+        elif(motion["horizontalMotion"]=="left"):
+              ICONS.LEFT.on(self.ui.leftLabel)
+        else:
+            ICONS.FORWARD.off(self.ui.forwardLabel)
+            ICONS.BACKWARD.off(self.ui.backwardLabel)
+            ICONS.RIGHT.off(self.ui.rightLabel)
+            ICONS.LEFT.off(self.ui.leftLabel)
 
+        if(motion["verticalMotion"]=="up"):
+              ICONS.UP.on(self.ui.upLabel)
+        elif(motion["horizontalMotion"]=="backward"):
+              ICONS.DOWN.on(self.ui.downLabel)
+        else:
+            ICONS.UP.off(self.ui.upLabel)
+            ICONS.DOWN.off(self.ui.downLabel)
+        self.show_speed(int(motion["Speed"]))
+        self.show_speed_progress(int(motion["Speed"]))
+    def show_speed(self,speed):
+        if 0 < speed <= 25:
+            self.ui.speedNameLabel.setStyleSheet("border:none;\n"
+                                        "border-color:none;\n"
+                                        "color: rgb(5, 255, 242);")
+        elif 26 < speed <= 50:
+            self.ui.speedNameLabel.setStyleSheet("border:none;\n"
+                                        "border-color:none;\n"
+                                        "color: rgb(210, 191, 30);")
+        elif 51 < speed <= 70:
+            self.ui.speedNameLabel.setStyleSheet("border:none;\n"
+                                        "border-color:none;\n"
+                                        "color: rgb(194, 129, 0);")
+        elif 71 < speed <= 90:
+            self.ui.speedNameLabel.setStyleSheet("border:none;\n"
+                                        "border-color:none;\n"
+                                        "color: rgb(255, 0, 0);")
+    def show_speed_progress(self, value):
+        styleSheet = """
+                       QFrame{
+                       	border-radius: 65px;
+                       	background-color: qconicalgradient(cx:0.5, cy:0.5, angle:90, stop:{STOP_1} rgba(255, 255, 255, 0), stop:{STOP_2} rgba({r}, {g}, {b}, 255));
+                       }
+                       """
+        progress = (100 - value) / 100.0
+        self.ui.speedValueLabel.display(str(value))
+        stop_1 = str(progress - 0.001)
+        stop_2 = str(progress)
+        newStylesheet = styleSheet.replace("{STOP_1}", stop_1).replace("{STOP_2}", stop_2).replace("{r}",
+                                                                                                   str(5)).replace(
+            "{g}", str(255)).replace("{b}", str(242))
+
+        if 0.36 < progress <= 0.67:
+            newStylesheet = styleSheet.replace("{STOP_1}", stop_1).replace("{STOP_2}", stop_2).replace("{r}",
+                                                                                                       str(253)).replace(
+                "{g}", str(191)).replace("{b}", str(30))
+
+        elif 0.22<=progress <= 0.37:
+            newStylesheet = styleSheet.replace("{STOP_1}", stop_1).replace("{STOP_2}", stop_2).replace("{r}",
+                                                                                                       str(194)).replace(
+                "{g}", str(129)).replace("{b}", str(0))
+
+        elif progress <= 0.22:
+            newStylesheet = styleSheet.replace("{STOP_1}", stop_1).replace("{STOP_2}", stop_2).replace("{r}",
+                                                                                                       str(255)).replace(
+                "{g}", str(0)).replace("{b}", str(0))
+        self.ui.speedCircularProgress.setStyleSheet(newStylesheet)
 

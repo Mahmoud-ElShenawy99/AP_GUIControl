@@ -26,23 +26,23 @@
   },
   "Cameras": {
     "plan": {
-      "Address": 0,
+      "Address": "rtsp://admin:12345678@192.168.1.170:554/ch01/0/",
       "Enabled": true
     },
     "front": {
-      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
+      "Address": 0,
       "Enabled": false
     },
     "cam3": {
-      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
+      "Address": "rtsp://admin:12345678@192.168.1.169:554/ch01/0/",
       "Enabled": false
     },
     "cam4": {
-      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
+      "Address": "rtsp://admin:12345678@192.168.1.170:554/ch01/0/",
       "Enabled": false
     },
     "cam5": {
-      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
+      "Address": "rtsp://admin:12345678@192.168.1.171:554/ch01/0/",
       "Enabled": false
     }
   },

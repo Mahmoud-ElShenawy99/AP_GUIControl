@@ -1016,7 +1016,7 @@ background-color:none;</string>
                     <number>0</number>
                    </property>
                    <item>
-                    <widget class="QLabel" name="upLabel">
+                    <widget class="QLabel" name="forwardLabel">
                      <property name="maximumSize">
                       <size>
                        <width>45</width>
@@ -1031,7 +1031,7 @@ border:none;</string>
                       <string/>
                      </property>
                      <property name="pixmap">
-                      <pixmap>../resources/Icons/Movement/Up.png</pixmap>
+                      <pixmap>../Resources/Icons/Movement/Forward.png</pixmap>
                      </property>
                      <property name="scaledContents">
                       <bool>true</bool>
@@ -1039,7 +1039,7 @@ border:none;</string>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QLabel" name="downLabel">
+                    <widget class="QLabel" name="backwardLabel">
                      <property name="maximumSize">
                       <size>
                        <width>45</width>
@@ -1054,7 +1054,7 @@ border:none;</string>
                       <string/>
                      </property>
                      <property name="pixmap">
-                      <pixmap>../resources/Icons/Movement/Down.png</pixmap>
+                      <pixmap>../Resources/Icons/Movement/Backward.png</pixmap>
                      </property>
                      <property name="scaledContents">
                       <bool>true</bool>
@@ -1137,7 +1137,7 @@ background-color:none;</string>
                  <number>0</number>
                 </property>
                 <item>
-                 <widget class="QLabel" name="forwardLabel">
+                 <widget class="QLabel" name="upLabel">
                   <property name="maximumSize">
                    <size>
                     <width>45</width>
@@ -1152,7 +1152,7 @@ border:none;</string>
                    <string/>
                   </property>
                   <property name="pixmap">
-                   <pixmap>../resources/Icons/Movement/Forward.png</pixmap>
+                   <pixmap>../Resources/Icons/Movement/Up.png</pixmap>
                   </property>
                   <property name="scaledContents">
                    <bool>true</bool>
@@ -1160,7 +1160,7 @@ border:none;</string>
                  </widget>
                 </item>
                 <item>
-                 <widget class="QLabel" name="backwardLabel">
+                 <widget class="QLabel" name="downLabel">
                   <property name="maximumSize">
                    <size>
                     <width>45</width>
@@ -1175,7 +1175,7 @@ border:none;</string>
                    <string/>
                   </property>
                   <property name="pixmap">
-                   <pixmap>../resources/Icons/Movement/Backward.png</pixmap>
+                   <pixmap>../Resources/Icons/Movement/Down.png</pixmap>
                   </property>
                   <property name="scaledContents">
                    <bool>true</bool>
@@ -1803,7 +1803,7 @@ background-color: none;</string>
                  <number>9</number>
                 </property>
                 <item row="0" column="0">
-                 <widget class="QFrame" name="circularProgress_4">
+                 <widget class="QFrame" name="speedCircularBackground">
                   <property name="minimumSize">
                    <size>
                     <width>130</width>
@@ -1829,7 +1829,7 @@ background-color: rgb(2, 89, 168);</string>
                  </widget>
                 </item>
                </layout>
-               <widget class="QFrame" name="circularBg_4">
+               <widget class="QFrame" name="speedCircularProgress">
                 <property name="geometry">
                  <rect>
                   <x>10</x>
@@ -1935,7 +1935,7 @@ color: rgb(255, 255, 255);</string>
                   </widget>
                  </item>
                  <item row="1" column="0">
-                  <widget class="QLCDNumber" name="speedNumberLabel">
+                  <widget class="QLCDNumber" name="speedValueLabel">
                    <property name="maximumSize">
                     <size>
                      <width>64</width>
@@ -1950,8 +1950,8 @@ border-color:none;</string>
                  </item>
                 </layout>
                </widget>
-               <zorder>circularProgress_4</zorder>
-               <zorder>circularBg_4</zorder>
+               <zorder>speedCircularBackground</zorder>
+               <zorder>speedCircularProgress</zorder>
                <zorder>speedFrame</zorder>
               </widget>
              </item>
@@ -1992,7 +1992,7 @@ border-color:none;</string>
                  <number>9</number>
                 </property>
                 <item row="0" column="0">
-                 <widget class="QFrame" name="circularProgress_3">
+                 <widget class="QFrame" name="preassureCircularProgress">
                   <property name="minimumSize">
                    <size>
                     <width>130</width>
@@ -2018,7 +2018,7 @@ background-color: rgb(2, 89, 168);</string>
                  </widget>
                 </item>
                </layout>
-               <widget class="QFrame" name="circularBg_3">
+               <widget class="QFrame" name="preassureCircularBackground">
                 <property name="geometry">
                  <rect>
                   <x>10</x>
@@ -2121,7 +2121,7 @@ border-color:none;</string>
                   </widget>
                  </item>
                  <item row="1" column="0">
-                  <widget class="QLCDNumber" name="depthNumberLabel">
+                  <widget class="QLCDNumber" name="depthValueLabel">
                    <property name="maximumSize">
                     <size>
                      <width>64</width>
@@ -2135,11 +2135,11 @@ border-color:none;</string>
                   </widget>
                  </item>
                 </layout>
-                <zorder>depthNumberLabel</zorder>
+                <zorder>depthValueLabel</zorder>
                 <zorder>depthNameLabel</zorder>
                </widget>
-               <zorder>circularProgress_3</zorder>
-               <zorder>circularBg_3</zorder>
+               <zorder>preassureCircularProgress</zorder>
+               <zorder>preassureCircularBackground</zorder>
                <zorder>depthFrame</zorder>
               </widget>
              </item>
