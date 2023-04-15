@@ -1,6 +1,7 @@
 import os
 import sys
 from datetime import datetime
+from Models.A.ros_interface import RosThread
 from PyQt5 import QtWidgets
 from PyQt5.QtCore import QThread
 from Models.Camera.CameraWorker import CameraWorker
@@ -8,13 +9,20 @@ from Resources.Files.ICONS import ICONS
 from Views.ControlGuiBackend import ControlGui
 from Resources.Files.JsonConfigFile import jsonConfigObject
 
-
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
     ICONS.load()
     ui = ControlGui()
     cams = jsonConfigObject.get_cameras()
     cam_workers = list()
+
+    ros_thread=QThread()
+    ros_node = RosThread()
+    ros_node.moveToThread(ros_thread)
+    ros_thread.started.connect(ros_node.run)
+    ros_thread.start()
+
+    # ros_node.run()
     os.mkdir("Resources/Data/%s" % datetime.now().strftime("%d-%m-%y %H'%M'%S"))
     if cams['plan'].get("Enabled"):
         cam1_thread = QThread()
