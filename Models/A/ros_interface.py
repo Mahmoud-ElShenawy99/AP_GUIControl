@@ -9,26 +9,20 @@ class RosThread(QThread):
     def _init_(self):
         super()._init_()
         self.joy_node = None
-        self.keys_mapped = {}
-        self.speed_levels = []
-        self.gui_state = {}
-        # self.joy_reader = self.create_subscription(Joy, 'joy', self.mapper_callback, 10)
 
     def run(self):
         rclpy.init()
         self.joy_node = rclpy.create_node("gui_state")
-        self.gui_state = {'horizontal_motion': None, 'vertical_motion': None, 'speed': 'slow'}
+        self.gui_state = {'horizontal_motion': "None", 'vertical_motion': "None", 'speed': 'slow'}
         self.speed_levels = ['slow', 'medium', 'fast']
         self.current_speed = 0
-        # Start the ROS event loop
-        # print("I RUN NOW MOHA")
+
 
     # Subscribe to a topic and receive messages
         def mapper_callback(msg):
             self.map_keys(msg)
             self.get_state()
-            print(self.gui_state)
-            self.message_received.emit(self.keys_mapped)
+            self.message_received.emit(self.gui_state)  
 
         self.joy_node.create_subscription(Joy, 'joy', mapper_callback, 10)
 

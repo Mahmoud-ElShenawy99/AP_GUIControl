@@ -12,7 +12,6 @@ from Utils import  set_label_img
 from Views.ControlGui import Ui_MainWindow
 from Resources.Files.JsonConfigFile import jsonConfigObject
 
-dictt = {"horizontalMotion": "backward", "verticalMotion": "up", "Speed": 90}
 
 
 class ControlGui(QtWidgets.QMainWindow):
@@ -40,7 +39,6 @@ class ControlGui(QtWidgets.QMainWindow):
             lbl.setObjectName(cam)
             self.disconnect_cam(cam)
 
-        self.show_motion(dictt)
 
     def switch_cams(self, lbl):
         main_lbl = self.ui.mainCamLabel
@@ -53,22 +51,27 @@ class ControlGui(QtWidgets.QMainWindow):
             self.camMap[main_idx] = lbl
             self.disconnect_cam(lbl_idx)
             self.disconnect_cam(main_idx)
+
     @pyqtSlot(ndarray, str)
     def receive_frame(self, frame, cam_name):
         label: 'QLabel' = self.camMap[cam_name]
         set_label_img(frame, label)
+
     @pyqtSlot(str)
     def disconnect_cam(self, cam_name: str):
         label = self.camMap[cam_name]
         label.setPixmap(self.no_camera_icon)
+
     def show_motion(self,motion: dict[str, str]):
-        if(motion["horizontalMotion"]=="forward"):
+        print(motion)
+        print("Fda")
+        if(motion["horizontal_motion"]=="forward"):
               ICONS.FORWARD.on(self.ui.forwardLabel)
-        elif(motion["horizontalMotion"]=="backward"):
+        elif(motion["horizontal_motion"]=="backward"):
               ICONS.BACKWARD.on(self.ui.backwardLabel)
-        elif(motion["horizontalMotion"]=="right"):
+        elif(motion["horizontal_motion"]=="right"):
               ICONS.RIGHT.on(self.ui.rightLabel)
-        elif(motion["horizontalMotion"]=="left"):
+        elif(motion["horizontal_motion"]=="left"):
               ICONS.LEFT.on(self.ui.leftLabel)
         else:
             ICONS.FORWARD.off(self.ui.forwardLabel)
@@ -76,15 +79,16 @@ class ControlGui(QtWidgets.QMainWindow):
             ICONS.RIGHT.off(self.ui.rightLabel)
             ICONS.LEFT.off(self.ui.leftLabel)
 
-        if(motion["verticalMotion"]=="up"):
+        if(motion["vertical_motion"]=="up"):
               ICONS.UP.on(self.ui.upLabel)
-        elif(motion["horizontalMotion"]=="backward"):
+        elif(motion["horizontal_motion"]=="backward"):
               ICONS.DOWN.on(self.ui.downLabel)
         else:
             ICONS.UP.off(self.ui.upLabel)
             ICONS.DOWN.off(self.ui.downLabel)
         self.show_speed(int(motion["Speed"]))
         self.show_speed_progress(int(motion["Speed"]))
+        
     def show_speed(self,speed):
         if 0 < speed <= 25:
             self.ui.speedNameLabel.setStyleSheet("border:none;\n"

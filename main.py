@@ -80,5 +80,6 @@ if __name__ == '__main__':
     ui.configurationsBackEnd.ui.okButton.clicked.connect(ui.configurationsBackEnd.close)
     ui.configurationsBackEnd.ui.applyButton.clicked.connect(ui.configurationsBackEnd.modify_cameras)
 
+    ros_node.message_received.connect(ui.show_motion)
     ui.show()
     sys.exit(app.exec_())
