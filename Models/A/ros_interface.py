@@ -13,9 +13,12 @@ class RosThread(QThread):
     def run(self):
         rclpy.init()
         self.joy_node = rclpy.create_node("gui_state")
-        self.gui_state = {'horizontal_motion': "None", 'vertical_motion': "None", 'speed': 'slow'}
-        self.speed_levels = ['slow', 'medium', 'fast']
+        self.gui_state = {'horizontal_motion': "None", 'vertical_motion': "None", 'speed': 0}
+        self.lateral_speeds = [25, 50, 70]
+        self.rot_speeds = [20, 40, 60]
+        self.vertical_speeds = [50, 70, 80]
         self.current_speed = 0
+        self.rot_flag = False 
 
 
     # Subscribe to a topic and receive messages
@@ -31,16 +34,22 @@ class RosThread(QThread):
     def get_state(self):
         if self.keys_mapped['LV_stick'] > 80:
             self.gui_state['horizontal_motion'] = 'forward'
+            self.rot_flag = False 
         elif self.keys_mapped['LV_stick'] < -80:
             self.gui_state['horizontal_motion'] = 'backward'
+            self.rot_flag = False 
         elif self.keys_mapped['LH_stick'] > 80:
             self.gui_state['horizontal_motion'] = 'right'
+            self.rot_flag = False 
         elif self.keys_mapped['LH_stick'] < -80:
             self.gui_state['horizontal_motion'] = 'left'
+            self.rot_flag = False 
         elif self.keys_mapped['RH_stick'] > 80:
             self.gui_state['horizontal_motion'] = 'rotate_right'
+            self.rot_flag = True
         elif self.keys_mapped['RH_stick'] < -80:
             self.gui_state['horizontal_motion'] = 'rotate_left'
+            self.rot_flag = True
         else:
             self.gui_state['horizontal_motion'] = None
 
@@ -51,6 +60,25 @@ class RosThread(QThread):
         else:
             self.gui_state['vertical_motion'] = None
         
+
+        if self.gui_state['horizontal_motion'] is not None and not self.rot_flag:
+            self.gui_state['speed'] = self.lateral_speeds[self.current_speed]
+        elif self.gui_state['horizontal_motion'] is not None:
+            self.gui_state['speed'] = self.rot_speeds[self.current_speed]
+        elif self.gui_state['vertical_motion'] is not None:
+            self.gui_state['speed'] = self.vertical_speeds[self.current_speed]
+        else:
+            self.gui_state['speed'] = 0
+
+        if self.keys_mapped['R2'] > 80:
+            self.gui_state['vertical_motion'] = 'up'
+            self.gui_state['speed'] = self.vertical_speeds[self.current_speed]
+        elif self.keys_mapped['L2'] > 80:
+            self.gui_state['vertical_motion'] = 'down'
+            self.gui_state['speed'] = self.vertical_speeds[self.current_speed]
+        else:
+            self.gui_state['vertical_motion'] = None
+
         if self.keys_mapped['R1'] == 1:
             self.current_speed += 1
             if self.current_speed > 2:
@@ -59,7 +87,6 @@ class RosThread(QThread):
             self.current_speed -= 1
             if self.current_speed < 0:
                 self.current_speed = 0
-        self.gui_state['speed'] = self.speed_levels[self.current_speed]
         
 
     def map_keys(self, joy_input):
