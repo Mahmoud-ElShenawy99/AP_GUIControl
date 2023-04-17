@@ -1,7 +1,9 @@
 from PyQt5.QtCore import QThread, pyqtSignal
 from sensor_msgs.msg import Joy
+from std_msgs.msg import Int16
 from rclpy.node import Node
 import rclpy
+
 
 class RosThread(QThread):
     message_received = pyqtSignal(dict)
@@ -26,8 +28,13 @@ class RosThread(QThread):
             self.map_keys(msg)
             self.get_state()
             self.message_received.emit(self.gui_state)  
+        
+        def leak_callback(msg):
+            # the leakage sensor is here
+            pass
 
         self.joy_node.create_subscription(Joy, 'joy', mapper_callback, 10)
+        self.joy_node.create_subscription(Int16, 'leakage', leak_callback, 10)
 
         rclpy.spin(self.joy_node)
 
