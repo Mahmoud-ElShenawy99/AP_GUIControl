@@ -3,7 +3,7 @@ from sensor_msgs.msg import Joy
 from std_msgs.msg import Int16
 from rclpy.node import Node
 import rclpy
-
+import os
 
 class RosThread(QThread):
     message_received = pyqtSignal(dict)
@@ -15,13 +15,13 @@ class RosThread(QThread):
     def run(self):
         rclpy.init()
         self.joy_node = rclpy.create_node("gui_state")
-        self.gui_state = {'horizontal_motion': "None", 'vertical_motion': "None", 'speed': 0}
+        self.gui_state = {'horizontal_motion': "None", 'vertical_motion': "None", 'speed': 0, 'is_pump_on': False, 'leakage': False}
         self.lateral_speeds = [25, 50, 70]
         self.rot_speeds = [20, 40, 60]
         self.vertical_speeds = [50, 70, 80]
         self.current_speed = 0
         self.rot_flag = False 
-
+        self.select_state = 0
 
     # Subscribe to a topic and receive messages
         def mapper_callback(msg):
@@ -94,6 +94,17 @@ class RosThread(QThread):
             self.current_speed -= 1
             if self.current_speed < 0:
                 self.current_speed = 0
+
+        # check if the node exists, so that the pump state is always accurate
+        ros_nodes = str(os.popen('ros2 node list').read())
+        if 'a_aux_mcu' in ros_nodes:
+            if self.keys_mapped['select'] == 1 and self.select_state == 0:
+                self.select_state = 1
+            elif self.select_state == 1:
+                self.select_state = 0
+                self.gui_state['is_pump_on'] = not self.gui_state['is_pump_on']
+        else:
+            self.gui_state['is_pump_on'] = False
         
 
     def map_keys(self, joy_input):
@@ -108,7 +119,8 @@ class RosThread(QThread):
                             'L2': left_trig,             'R2': right_trig,             
                             'L3': joy_input._buttons[9], 'R3': joy_input._buttons[10],
                             'LV_stick': left_stick_v,    'RV_stick': right_stick_v,    
-                            'LH_stick': left_stick_h,    'RH_stick': right_stick_h
+                            'LH_stick': left_stick_h,    'RH_stick': right_stick_h,
+                            'select':joy_input._buttons[6]
                             }
         
     def translate(self, value, leftMin, leftMax, rightMin, rightMax):

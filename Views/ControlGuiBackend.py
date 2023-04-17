@@ -54,7 +54,6 @@ class ControlGui(QtWidgets.QMainWindow):
 
     @pyqtSlot(ndarray, str)
     def receive_frame(self, frame, cam_name):
-        if(cam_name==)
         label: 'QLabel' = self.camMap[cam_name]
         set_label_img(frame, label)
 
