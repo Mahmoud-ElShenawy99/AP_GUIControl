@@ -31,6 +31,7 @@ if __name__ == '__main__':
         cam1_thread.started.connect(cam1_worker.work)
         cam1_worker.changeCamPixmap.connect(ui.receive_frame)
         ui.ui.recordButton.clicked.connect(cam1_worker.toggle_record)
+        cam1_worker.record_signal.connect(ui.toggle_record)
         ui.ui.screenshotButton.clicked.connect(cam1_worker.screenshot)
         cam1_thread.start()
 
@@ -41,36 +42,40 @@ if __name__ == '__main__':
         cam2_thread.started.connect(cam2_worker.work)
         cam2_worker.changeCamPixmap.connect(ui.receive_frame)
         ui.ui.recordButton.clicked.connect(cam2_worker.toggle_record)
+        cam2_worker.record_signal.connect(ui.toggle_record)
         ui.ui.screenshotButton.clicked.connect(cam2_worker.screenshot)
         cam2_thread.start()
 
     if cams['cam3'].get("Enabled"):
         cam3_thread = QThread()
-        cam3_worker = CameraWorker('third')
+        cam3_worker = CameraWorker('cam3')
         cam3_worker.moveToThread(cam3_thread)
         cam3_thread.started.connect(cam3_worker.work)
         cam3_worker.changeCamPixmap.connect(ui.receive_frame)
         ui.ui.recordButton.clicked.connect(cam3_worker.toggle_record)
+        cam3_worker.record_signal.connect(ui.toggle_record)
         ui.ui.screenshotButton.clicked.connect(cam3_worker.screenshot)
         cam3_thread.start()
 
     if cams['cam4'].get("Enabled"):
         cam4_thread = QThread()
-        cam4_worker = CameraWorker('fourth')
+        cam4_worker = CameraWorker('cam4')
         cam4_worker.moveToThread(cam4_thread)
         cam4_thread.started.connect(cam4_worker.work)
         cam4_worker.changeCamPixmap.connect(ui.receive_frame)
         ui.ui.recordButton.clicked.connect(cam4_worker.toggle_record)
+        cam4_worker.record_signal.connect(ui.toggle_record)
         ui.ui.screenshotButton.clicked.connect(cam4_worker.screenshot)
         cam4_thread.start()
 
     if cams['cam5'].get("Enabled"):
         cam5_thread = QThread()
-        cam5_worker = CameraWorker('fifth')
+        cam5_worker = CameraWorker('cam5')
         cam5_worker.moveToThread(cam5_thread)
         cam5_thread.started.connect(cam5_worker.work)
         cam5_worker.changeCamPixmap.connect(ui.receive_frame)
         ui.ui.recordButton.clicked.connect(cam5_worker.toggle_record)
+        cam5_worker.record_signal.connect(ui.toggle_record)
         ui.ui.screenshotButton.clicked.connect(cam5_worker.screenshot)
         cam5_thread.start()
 

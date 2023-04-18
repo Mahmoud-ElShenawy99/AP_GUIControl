@@ -8,6 +8,7 @@ from Models.Camera.Camera import Camera
 class CameraWorker(QObject):
     changeCamPixmap = pyqtSignal(ndarray, str)  # a signal that emits a QImage.
     cam_disconnected = pyqtSignal(str)
+    record_signal=pyqtSignal()
 
     def __init__(self, cam_name, fps=50):
         super().__init__()
@@ -32,6 +33,7 @@ class CameraWorker(QObject):
 
     def toggle_record(self):
         self.camera.toggle_record()
+        self.record_signal.emit()
 
     def screenshot(self):
         self.camera.screen_shot()

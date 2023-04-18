@@ -1,3 +1,4 @@
+import os
 from enum import Enum
 
 import PyQt5
@@ -25,9 +26,10 @@ class ICONS(Enum):
     CONTROLLER = ("Resources/Icons/Indicators/Joystick.png", 'white')
     CAMERA = ("Resources/Icons/Indicators/NoCamera.png", 'white')
     USB = ("Resources/Icons/Indicators/USB.png", 'white')
-    RECORD = ("Resources/Icons/Indicators/Record.png", 'white')
+    RECORD = ("Resources/Icons/Indicators/Record.png",'white')
     SCREENSHOT = ("Resources/Icons/Indicators/Screenshot.png", 'white')
     FULLSCREEN = ("Resources/Icons/Indicators/FullScreen.png", 'white')
+    print("All ICONS LOADED")
     def __init__(self, path, color):
         self.path = path
         self.color = color
@@ -42,6 +44,8 @@ class ICONS(Enum):
             icon_object.mask = icon_object.icon.createMaskFromColor(QColor(icon_object.color), Qt.MaskOutColor)
 
     def on(self, label: QLabel):
+        self.icon.save("Resources/Icons/Indicators/Record.png")
+
         if isinstance(label,QLabel):
               label.setPixmap(self.resizePixMap(self.fill(ON_COLOR), label.geometry()))
         elif isinstance(label,QPushButton):

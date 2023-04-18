@@ -27,15 +27,15 @@
   "Cameras": {
     "plan": {
       "Address": "rtsp://admin:12345678@192.168.1.170:554/ch01/0/",
-      "Enabled": true
+      "Enabled": false
     },
     "front": {
       "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
-      "Enabled": true
+      "Enabled": false
     },
     "cam3": {
-      "Address": "rtsp://admin:12345678@192.168.1.169:554/ch01/0/",
-      "Enabled": false
+      "Address": 0,
+      "Enabled": true
     },
     "cam4": {
       "Address": "rtsp://admin:12345678@192.168.1.170:554/ch01/0/",

@@ -7,26 +7,27 @@ from numpy import ndarray
 from Views.ConfigurationsBackend import Configurations
 from Resources.Files.ICONS import ICONS
 
-
-from Utils import  set_label_img
+from Utils import set_label_img
 from Views.ControlGui import Ui_MainWindow
 from Resources.Files.JsonConfigFile import jsonConfigObject
 
 
-
 class ControlGui(QtWidgets.QMainWindow):
     mission_one_signal = pyqtSignal(dict)
+
     def __init__(self, parent=None):
         QtWidgets.QMainWindow.__init__(self, parent)
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.configurationsBackEnd = Configurations(self)
+        self.record_flag=False
 
         # Setting Up Icons.
         self.no_camera_icon = QPixmap("Resources/Icons/Indicators/NoCamera.png")
         self.ui.logoLabel.setPixmap(QPixmap("Resources/pAP.png"))
         cams = jsonConfigObject.get_cameras()
-        self.camLabels = [self.ui.mainCamLabel, self.ui.cam2Label, self.ui.cam3Label, self.ui.cam4Label, self.ui.cam5Label]
+        self.camLabels = [self.ui.mainCamLabel, self.ui.cam2Label, self.ui.cam3Label, self.ui.cam4Label,
+                          self.ui.cam5Label]
         self.camMap = {}
         self.ui.mainCamLabel.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.mainCamLabel)
         self.ui.cam2Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam2Label)
@@ -38,7 +39,6 @@ class ControlGui(QtWidgets.QMainWindow):
             self.camMap[cam] = lbl
             lbl.setObjectName(cam)
             self.disconnect_cam(cam)
-
 
     def switch_cams(self, lbl):
         main_lbl = self.ui.mainCamLabel
@@ -62,43 +62,43 @@ class ControlGui(QtWidgets.QMainWindow):
         label = self.camMap[cam_name]
         label.setPixmap(self.no_camera_icon)
 
-    def show_motion(self,motion: dict[str, str]):
+    def show_motion(self, motion: dict[str, str]):
         print(motion)
         print("Fda")
-        if(motion["horizontal_motion"]=="forward"):
-                ICONS.FORWARD.on(self.ui.forwardLabel)
-                ICONS.BACKWARD.off(self.ui.backwardLabel)
-                ICONS.RIGHT.off(self.ui.rightLabel)
-                ICONS.LEFT.off(self.ui.leftLabel)
-        elif(motion["horizontal_motion"]=="backward"):
-                ICONS.BACKWARD.on(self.ui.backwardLabel)
-                ICONS.FORWARD.off(self.ui.forwardLabel)
-                ICONS.RIGHT.off(self.ui.rightLabel)
-                ICONS.LEFT.off(self.ui.leftLabel)
-        elif(motion["horizontal_motion"]=="right"):
-                ICONS.RIGHT.on(self.ui.rightLabel)
-                ICONS.FORWARD.off(self.ui.forwardLabel)
-                ICONS.BACKWARD.off(self.ui.backwardLabel)
-                ICONS.LEFT.off(self.ui.leftLabel)
-        elif(motion["horizontal_motion"]=="left"):
-                ICONS.LEFT.on(self.ui.leftLabel)
-                ICONS.FORWARD.off(self.ui.forwardLabel)
-                ICONS.BACKWARD.off(self.ui.backwardLabel)
-                ICONS.RIGHT.off(self.ui.rightLabel)
-        elif(motion["horizontal_motion"]=="rotate_right"):
-                ICONS.CLOCKWISE.on(self.ui.clockwiseLabel)
-                ICONS.ANTICLOCKWISE.off(self.ui.anticlockwiseLabel)
-                ICONS.LEFT.off(self.ui.leftLabel)
-                ICONS.FORWARD.off(self.ui.forwardLabel)
-                ICONS.BACKWARD.off(self.ui.backwardLabel)
-                ICONS.RIGHT.off(self.ui.rightLabel)
-        elif(motion["horizontal_motion"]=="rotate_left"):
-                ICONS.ANTICLOCKWISE.on(self.ui.anticlockwiseLabel)
-                ICONS.CLOCKWISE.off(self.ui.clockwiseLabel)
-                ICONS.LEFT.off(self.ui.leftLabel)
-                ICONS.FORWARD.off(self.ui.forwardLabel)
-                ICONS.BACKWARD.off(self.ui.backwardLabel)
-                ICONS.RIGHT.off(self.ui.rightLabel)
+        if (motion["horizontal_motion"] == "forward"):
+            ICONS.FORWARD.on(self.ui.forwardLabel)
+            ICONS.BACKWARD.off(self.ui.backwardLabel)
+            ICONS.RIGHT.off(self.ui.rightLabel)
+            ICONS.LEFT.off(self.ui.leftLabel)
+        elif (motion["horizontal_motion"] == "backward"):
+            ICONS.BACKWARD.on(self.ui.backwardLabel)
+            ICONS.FORWARD.off(self.ui.forwardLabel)
+            ICONS.RIGHT.off(self.ui.rightLabel)
+            ICONS.LEFT.off(self.ui.leftLabel)
+        elif (motion["horizontal_motion"] == "right"):
+            ICONS.RIGHT.on(self.ui.rightLabel)
+            ICONS.FORWARD.off(self.ui.forwardLabel)
+            ICONS.BACKWARD.off(self.ui.backwardLabel)
+            ICONS.LEFT.off(self.ui.leftLabel)
+        elif (motion["horizontal_motion"] == "left"):
+            ICONS.LEFT.on(self.ui.leftLabel)
+            ICONS.FORWARD.off(self.ui.forwardLabel)
+            ICONS.BACKWARD.off(self.ui.backwardLabel)
+            ICONS.RIGHT.off(self.ui.rightLabel)
+        elif (motion["horizontal_motion"] == "rotate_right"):
+            ICONS.CLOCKWISE.on(self.ui.clockwiseLabel)
+            ICONS.ANTICLOCKWISE.off(self.ui.anticlockwiseLabel)
+            ICONS.LEFT.off(self.ui.leftLabel)
+            ICONS.FORWARD.off(self.ui.forwardLabel)
+            ICONS.BACKWARD.off(self.ui.backwardLabel)
+            ICONS.RIGHT.off(self.ui.rightLabel)
+        elif (motion["horizontal_motion"] == "rotate_left"):
+            ICONS.ANTICLOCKWISE.on(self.ui.anticlockwiseLabel)
+            ICONS.CLOCKWISE.off(self.ui.clockwiseLabel)
+            ICONS.LEFT.off(self.ui.leftLabel)
+            ICONS.FORWARD.off(self.ui.forwardLabel)
+            ICONS.BACKWARD.off(self.ui.backwardLabel)
+            ICONS.RIGHT.off(self.ui.rightLabel)
         else:
             ICONS.FORWARD.off(self.ui.forwardLabel)
             ICONS.BACKWARD.off(self.ui.backwardLabel)
@@ -107,39 +107,38 @@ class ControlGui(QtWidgets.QMainWindow):
             ICONS.ANTICLOCKWISE.off(self.ui.anticlockwiseLabel)
             ICONS.CLOCKWISE.off(self.ui.clockwiseLabel)
 
+        if (motion["vertical_motion"] == "up"):
+            ICONS.UP.on(self.ui.upLabel)
+            ICONS.DOWN.off(self.ui.downLabel)
 
-
-        if(motion["vertical_motion"]=="up"):
-                ICONS.UP.on(self.ui.upLabel)
-                ICONS.DOWN.off(self.ui.downLabel)
-
-        elif(motion["vertical_motion"]=="down"):
-                ICONS.DOWN.on(self.ui.downLabel)
-                ICONS.UP.off(self.ui.upLabel)
+        elif (motion["vertical_motion"] == "down"):
+            ICONS.DOWN.on(self.ui.downLabel)
+            ICONS.UP.off(self.ui.upLabel)
 
         else:
             ICONS.UP.off(self.ui.upLabel)
             ICONS.DOWN.off(self.ui.downLabel)
         self.show_speed(int(motion["speed"]))
         self.show_speed_progress(int(motion["speed"]))
-        
-    def show_speed(self,speed):
+
+    def show_speed(self, speed):
         if 0 < speed <= 25:
             self.ui.speedNameLabel.setStyleSheet("border:none;\n"
-                                        "border-color:none;\n"
-                                        "color: rgb(5, 255, 242);")
+                                                 "border-color:none;\n"
+                                                 "color: rgb(5, 255, 242);")
         elif 26 < speed <= 50:
             self.ui.speedNameLabel.setStyleSheet("border:none;\n"
-                                        "border-color:none;\n"
-                                        "color: rgb(210, 191, 30);")
+                                                 "border-color:none;\n"
+                                                 "color: rgb(210, 191, 30);")
         elif 51 < speed <= 70:
             self.ui.speedNameLabel.setStyleSheet("border:none;\n"
-                                        "border-color:none;\n"
-                                        "color: rgb(194, 129, 0);")
+                                                 "border-color:none;\n"
+                                                 "color: rgb(194, 129, 0);")
         elif 71 < speed <= 90:
             self.ui.speedNameLabel.setStyleSheet("border:none;\n"
-                                        "border-color:none;\n"
-                                        "color: rgb(255, 0, 0);")
+                                                 "border-color:none;\n"
+                                                 "color: rgb(255, 0, 0);")
+
     def show_speed_progress(self, value):
         styleSheet = """
                        QFrame{
@@ -160,7 +159,7 @@ class ControlGui(QtWidgets.QMainWindow):
                                                                                                        str(253)).replace(
                 "{g}", str(191)).replace("{b}", str(30))
 
-        elif 0.22<=progress <= 0.37:
+        elif 0.22 <= progress <= 0.37:
             newStylesheet = styleSheet.replace("{STOP_1}", stop_1).replace("{STOP_2}", stop_2).replace("{r}",
                                                                                                        str(194)).replace(
                 "{g}", str(129)).replace("{b}", str(0))
@@ -171,3 +170,10 @@ class ControlGui(QtWidgets.QMainWindow):
                 "{g}", str(0)).replace("{b}", str(0))
         self.ui.speedCircularProgress.setStyleSheet(newStylesheet)
 
+    def toggle_record(self):
+        if not self.record_flag:
+            ICONS.RECORD.on(self.ui.recordButton)
+            self.record_flag=True
+        else:
+            self.record_flag=False
+            ICONS.RECORD.off(self.ui.recordButton)

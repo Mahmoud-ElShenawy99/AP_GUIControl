@@ -24,6 +24,7 @@ class Camera:
         self.cap = cv2.VideoCapture(self.address)
 
 
+
     def get_frame(self):
         try:
             self.frame =self.cap.read()
