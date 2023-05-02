@@ -31,6 +31,7 @@ class Camera:
             if self.record:
                  self.out.write(self.frame[1])
             return self.frame
+
         except cv2.error:
             return False, None
 
@@ -42,7 +43,7 @@ class Camera:
         self.record=True
         all_subdirs=self.all_subdirs_of(b='Resources/Data/')
         latest_subdir = max(all_subdirs, key=os.path.getmtime)
-        self.out = cv2.VideoWriter(latest_subdir +"/"+ self.cam_name + ".mp4v", self.fourcc, 30,    (int(self.cap.get(3)), int(self.cap.get(4))))
+        self.out = cv2.VideoWriter(latest_subdir +"/"+ self.cam_name + ".avi", self.fourcc, 30,    (int(self.cap.get(3)), int(self.cap.get(4))))
 
     def screen_shot(self):
         if self.frame[0]:

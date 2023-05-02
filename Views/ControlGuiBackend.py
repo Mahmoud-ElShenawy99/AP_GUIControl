@@ -6,7 +6,7 @@ from numpy import ndarray
 
 from Views.ConfigurationsBackend import Configurations
 from Resources.Files.ICONS import ICONS
-
+import cv2
 from Utils import set_label_img
 from Views.ControlGui import Ui_MainWindow
 from Resources.Files.JsonConfigFile import jsonConfigObject
@@ -54,6 +54,7 @@ class ControlGui(QtWidgets.QMainWindow):
 
     @pyqtSlot(ndarray, str)
     def receive_frame(self, frame, cam_name):
+        frame=cv2.rotate(frame,cv2.ROTATE_180)
         label: 'QLabel' = self.camMap[cam_name]
         set_label_img(frame, label)
 
