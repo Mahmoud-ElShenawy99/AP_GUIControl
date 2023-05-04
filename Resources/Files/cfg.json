@@ -76,6 +76,6 @@
   },
 
   "RaspberryPI": {
-  "Address": "8.8.8.8"
+  "Address": "192.168.1.33"
   }
 }

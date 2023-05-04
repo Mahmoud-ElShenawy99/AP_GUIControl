@@ -1,3 +1,5 @@
+import os
+
 from PyQt5 import QtWidgets
 from PyQt5.QtCore import pyqtSlot, pyqtSignal, QTimer
 from PyQt5.QtGui import QPixmap
@@ -10,7 +12,7 @@ import cv2
 from Utils import set_label_img
 from Views.ControlGui import Ui_MainWindow
 from Resources.Files.JsonConfigFile import jsonConfigObject
-import socket
+import subprocess
 
 
 
@@ -32,7 +34,7 @@ class ControlGui(QtWidgets.QMainWindow):
         self.camMap = {}
         self.timer = QTimer()
         self.timer.timeout.connect(self.ping)
-        self.timer.start(5000)
+        self.timer.start(500)
 
         # self.ui.mainCamLabel.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.mainCamLabel)
         # self.ui.cam2Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam2Label)
@@ -187,10 +189,6 @@ class ControlGui(QtWidgets.QMainWindow):
             ICONS.RECORD.off(self.ui.recordButton)
 
     def ping(self):
-        """
-        Ping the specified IP address and emit a signal with the result.
-        """
-        pass
         success = self.ping_ip(self.raspberrypi_IP)
         if success:
             ICONS.RASPBERRY.on(self.ui.raspberryPiLabel)
@@ -199,18 +197,7 @@ class ControlGui(QtWidgets.QMainWindow):
 
 
     def ping_ip(self,ip_address):
-        """
-        Check if the device has an active internet connection by establishing a connection to Google's DNS server.
-        """
-        try:
-            # Use the socket module to establish a connection to Google's DNS server.
-            socket.create_connection((ip_address, 53), timeout=0.1)
-            print("True")
-            return True
-        except socket.error:
-            # If the connection fails, there is no internet connection.
-            print("false")
-            return False
+            return os.system(f"ping -n 1 -w {100} {ip_address} > nul") == 0
 
 
 
