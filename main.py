@@ -23,9 +23,9 @@ if __name__ == '__main__':
 
     # ros_node.run()
     os.mkdir("Resources/Data/%s" % datetime.now().strftime("%d-%m-%y %H'%M'%S"))
-    if cams['plan'].get("Enabled"):
+    if cams['right'].get("Enabled"):
         cam1_thread = QThread()
-        cam1_worker = CameraWorker('plan')
+        cam1_worker = CameraWorker('right')
         cam1_worker.moveToThread(cam1_thread)
         cam1_thread.started.connect(cam1_worker.work)
         cam1_worker.changeCamPixmap.connect(ui.receive_frame)
@@ -34,9 +34,9 @@ if __name__ == '__main__':
         ui.ui.screenshotButton.clicked.connect(cam1_worker.screenshot)
         cam1_thread.start()
 
-    if cams['front'].get("Enabled"):
+    if cams['left'].get("Enabled"):
         cam2_thread = QThread()
-        cam2_worker = CameraWorker('front')
+        cam2_worker = CameraWorker('left')
         cam2_worker.moveToThread(cam2_thread)
         cam2_thread.started.connect(cam2_worker.work)
         cam2_worker.changeCamPixmap.connect(ui.receive_frame)

@@ -26,31 +26,30 @@ class ControlGui(QtWidgets.QMainWindow):
         self.no_camera_icon = QPixmap("Resources/Icons/Indicators/NoCamera.png")
         self.ui.logoLabel.setPixmap(QPixmap("Resources/pAP.png"))
         cams = jsonConfigObject.get_cameras()
-        self.camLabels = [self.ui.mainCamLabel, self.ui.cam2Label, self.ui.cam3Label, self.ui.cam4Label,
-                          self.ui.cam5Label]
+        self.camLabels = [self.ui.leftCameraLabel, self.ui.rightCameraLabel]
         self.camMap = {}
-        self.ui.mainCamLabel.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.mainCamLabel)
-        self.ui.cam2Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam2Label)
-        self.ui.cam3Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam3Label)
-        self.ui.cam4Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam4Label)
-        self.ui.cam5Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam5Label)
+        # self.ui.mainCamLabel.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.mainCamLabel)
+        # self.ui.cam2Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam2Label)
+        # self.ui.cam3Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam3Label)
+        # self.ui.cam4Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam4Label)
+        # self.ui.cam5Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam5Label)
         for cam, lbl in zip(cams, self.camLabels):
             cam = str(cam)
             self.camMap[cam] = lbl
             lbl.setObjectName(cam)
             self.disconnect_cam(cam)
 
-    def switch_cams(self, lbl):
-        main_lbl = self.ui.mainCamLabel
-        if lbl is not main_lbl:
-            lbl_idx = lbl.objectName()
-            main_idx = main_lbl.objectName()
-            lbl.setObjectName(main_idx)
-            main_lbl.setObjectName(lbl_idx)
-            self.camMap[lbl_idx] = main_lbl
-            self.camMap[main_idx] = lbl
-            self.disconnect_cam(lbl_idx)
-            self.disconnect_cam(main_idx)
+    # def switch_cams(self, lbl):
+    #     main_lbl = self.ui.mainCamLabel
+    #     if lbl is not main_lbl:
+    #         lbl_idx = lbl.objectName()
+    #         main_idx = main_lbl.objectName()
+    #         lbl.setObjectName(main_idx)
+    #         main_lbl.setObjectName(lbl_idx)
+    #         self.camMap[lbl_idx] = main_lbl
+    #         self.camMap[main_idx] = lbl
+    #         self.disconnect_cam(lbl_idx)
+    #         self.disconnect_cam(main_idx)
 
     @pyqtSlot(ndarray, str)
     def receive_frame(self, frame, cam_name):

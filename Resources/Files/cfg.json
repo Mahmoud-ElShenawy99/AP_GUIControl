@@ -25,13 +25,13 @@
     "ReadDepth": "a"
   },
   "Cameras": {
-    "plan": {
-      "Address": "rtsp://admin:12345678@192.168.1.170:554/ch01/0/",
+    "right": {
+      "Address": 0,
       "Enabled": true
     },
-    "front": {
-      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
-      "Enabled": true
+    "left": {
+      "Address": 0,
+      "Enabled": false
     },
     "cam3": {
       "Address": 0,
