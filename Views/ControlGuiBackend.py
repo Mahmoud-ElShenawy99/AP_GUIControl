@@ -1,5 +1,5 @@
 from PyQt5 import QtWidgets
-from PyQt5.QtCore import pyqtSlot, pyqtSignal
+from PyQt5.QtCore import pyqtSlot, pyqtSignal, QTimer
 from PyQt5.QtGui import QPixmap
 from PyQt5.QtWidgets import QLabel
 from numpy import ndarray
@@ -10,6 +10,8 @@ import cv2
 from Utils import set_label_img
 from Views.ControlGui import Ui_MainWindow
 from Resources.Files.JsonConfigFile import jsonConfigObject
+import socket
+
 
 
 class ControlGui(QtWidgets.QMainWindow):
@@ -21,13 +23,17 @@ class ControlGui(QtWidgets.QMainWindow):
         self.ui.setupUi(self)
         self.configurationsBackEnd = Configurations(self)
         self.record_flag=False
-
+        self.raspberrypi_IP=jsonConfigObject.get_raspberryPI()["Address"]
         # Setting Up Icons.
         self.no_camera_icon = QPixmap("Resources/Icons/Indicators/NoCamera.png")
         self.ui.logoLabel.setPixmap(QPixmap("Resources/pAP.png"))
         cams = jsonConfigObject.get_cameras()
         self.camLabels = [self.ui.leftCameraLabel, self.ui.rightCameraLabel]
         self.camMap = {}
+        self.timer = QTimer()
+        self.timer.timeout.connect(self.ping)
+        self.timer.start(5000)
+
         # self.ui.mainCamLabel.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.mainCamLabel)
         # self.ui.cam2Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam2Label)
         # self.ui.cam3Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam3Label)
@@ -179,3 +185,34 @@ class ControlGui(QtWidgets.QMainWindow):
             self.record_flag=False
             print("Recording Stopped")
             ICONS.RECORD.off(self.ui.recordButton)
+
+    def ping(self):
+        """
+        Ping the specified IP address and emit a signal with the result.
+        """
+        pass
+        success = self.ping_ip(self.raspberrypi_IP)
+        if success:
+            ICONS.RASPBERRY.on(self.ui.raspberryPiLabel)
+        else:
+            ICONS.RASPBERRY.off(self.ui.raspberryPiLabel)
+
+
+    def ping_ip(self,ip_address):
+        """
+        Check if the device has an active internet connection by establishing a connection to Google's DNS server.
+        """
+        try:
+            # Use the socket module to establish a connection to Google's DNS server.
+            socket.create_connection((ip_address, 53), timeout=0.1)
+            print("True")
+            return True
+        except socket.error:
+            # If the connection fails, there is no internet connection.
+            print("false")
+            return False
+
+
+
+
+

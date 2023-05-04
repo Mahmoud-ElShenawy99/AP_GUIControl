@@ -73,5 +73,9 @@
   "BootLoader": {
     "path": "alaa",
     "ID": "samanda"
+  },
+
+  "RaspberryPI": {
+  "Address": "8.8.8.8"
   }
 }

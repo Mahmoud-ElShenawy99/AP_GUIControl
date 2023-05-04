@@ -29,6 +29,11 @@ class ICONS(Enum):
     RECORD = ("Resources/Icons/Indicators/Record.png",'white')
     SCREENSHOT = ("Resources/Icons/Indicators/Screenshot.png", 'white')
     FULLSCREEN = ("Resources/Icons/Indicators/FullScreen.png", 'white')
+    PUMP = ("Resources/Icons/Indicators/pump.png", 'white')
+    MOTION_ESP = ("Resources/Icons/Indicators/thruster.png", 'white')
+    AUX_ESP = ("Resources/Icons/Indicators/gripper.png", 'white')
+    RASPBERRY=("Resources/Icons/Indicators/raspberryPI.png", 'white')
+
     print("All ICONS LOADED")
     def __init__(self, path, color):
         self.path = path
@@ -44,8 +49,6 @@ class ICONS(Enum):
             icon_object.mask = icon_object.icon.createMaskFromColor(QColor(icon_object.color), Qt.MaskOutColor)
 
     def on(self, label: QLabel):
-        self.icon.save("Resources/Icons/Indicators/Record.png")
-
         if isinstance(label,QLabel):
               label.setPixmap(self.resizePixMap(self.fill(ON_COLOR), label.geometry()))
         elif isinstance(label,QPushButton):

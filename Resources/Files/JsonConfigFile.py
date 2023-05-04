@@ -48,7 +48,8 @@ class JsonConfigFile(object):
             self.Configurations["Commands"][key] = value
         else:
             print("Key Not Found in Commands")
-
+    def get_raspberryPI(self):
+        return self.Configurations.get("RaspberryPI", "no such key")
     def modify_communication(self, key: str, value: str):
         if (key in self.Configurations["Communication"]):
             self.Configurations["Communication"][key] = value
