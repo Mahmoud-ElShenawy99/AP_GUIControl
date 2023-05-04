@@ -29,9 +29,8 @@ class Camera:
         try:
             self.frame =self.cap.read()
             if self.record:
-                 self.out.write(self.frame[1])
+                 self.out.write(cv2.rotate(self.frame[1],cv2.ROTATE_180))
             return self.frame
-
         except cv2.error:
             return False, None
 
@@ -47,6 +46,7 @@ class Camera:
 
     def screen_shot(self):
         if self.frame[0]:
+            print("Screen Shot Saved")
             all_subdirs=self.all_subdirs_of(b='Resources/Data/')
             latest_subdir = max(all_subdirs, key=os.path.getmtime)
             cv2.imwrite(latest_subdir+"/%s.jpg" % datetime.now().strftime("%d-%m-%y %H'%M'%S"),self.frame[1])

@@ -174,7 +174,9 @@ class ControlGui(QtWidgets.QMainWindow):
     def toggle_record(self):
         if not self.record_flag:
             ICONS.RECORD.on(self.ui.recordButton)
+            print("Recording Started")
             self.record_flag=True
         else:
             self.record_flag=False
+            print("Recording Stopped")
             ICONS.RECORD.off(self.ui.recordButton)

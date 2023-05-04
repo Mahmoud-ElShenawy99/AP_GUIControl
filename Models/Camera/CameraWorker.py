@@ -1,7 +1,6 @@
 from PyQt5.QtCore import QObject, pyqtSignal, pyqtSlot
 from PyQt5.QtCore import QTimer
 from numpy.core.multiarray import ndarray
-
 from Models.Camera.Camera import Camera
 
 

@@ -8,7 +8,6 @@ from Models.Camera.CameraWorker import CameraWorker
 from Resources.Files.ICONS import ICONS
 from Views.ControlGuiBackend import ControlGui
 from Resources.Files.JsonConfigFile import jsonConfigObject
-
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
     ICONS.load()
@@ -42,7 +41,7 @@ if __name__ == '__main__':
         cam2_thread.started.connect(cam2_worker.work)
         cam2_worker.changeCamPixmap.connect(ui.receive_frame)
         ui.ui.recordButton.clicked.connect(cam2_worker.toggle_record)
-        cam2_worker.record_signal.connect(ui.toggle_record)
+        # cam2_worker.record_signal.connect(ui.toggle_record)
         ui.ui.screenshotButton.clicked.connect(cam2_worker.screenshot)
         cam2_thread.start()
 
