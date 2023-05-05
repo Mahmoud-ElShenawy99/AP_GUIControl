@@ -80,37 +80,47 @@ class ControlGui(QtWidgets.QMainWindow):
         label = self.camMap[cam_name]
         label.setPixmap(self.no_camera_icon)
 
-    def show_motion(self, motion: dict[str, str]):
-        print(motion)
+
+    def show_rov_stats(self, msg: dict[str, str]):
+        print(msg)
         print("Fda")
-        if (motion["horizontal_motion"] == "forward"):
+        if msg["is_pump_on"]:
+            ICONS.PUMP.on(self.ui.pumpLabel)
+        else:
+            ICONS.PUMP.off(self.ui.pumpLabel)
+        self.show_direction(msg)
+        self.show_speed(int(msg["speed"]))
+        self.show_speed_progress(int(msg["speed"]))
+
+    def show_direction(self,msg):
+        if (msg["horizontal_motion"] == "forward"):
             ICONS.FORWARD.on(self.ui.forwardLabel)
             ICONS.BACKWARD.off(self.ui.backwardLabel)
             ICONS.RIGHT.off(self.ui.rightLabel)
             ICONS.LEFT.off(self.ui.leftLabel)
-        elif (motion["horizontal_motion"] == "backward"):
+        elif (msg["horizontal_motion"] == "backward"):
             ICONS.BACKWARD.on(self.ui.backwardLabel)
             ICONS.FORWARD.off(self.ui.forwardLabel)
             ICONS.RIGHT.off(self.ui.rightLabel)
             ICONS.LEFT.off(self.ui.leftLabel)
-        elif (motion["horizontal_motion"] == "right"):
+        elif (msg["horizontal_motion"] == "right"):
             ICONS.RIGHT.on(self.ui.rightLabel)
             ICONS.FORWARD.off(self.ui.forwardLabel)
             ICONS.BACKWARD.off(self.ui.backwardLabel)
             ICONS.LEFT.off(self.ui.leftLabel)
-        elif (motion["horizontal_motion"] == "left"):
+        elif (msg["horizontal_motion"] == "left"):
             ICONS.LEFT.on(self.ui.leftLabel)
             ICONS.FORWARD.off(self.ui.forwardLabel)
             ICONS.BACKWARD.off(self.ui.backwardLabel)
             ICONS.RIGHT.off(self.ui.rightLabel)
-        elif (motion["horizontal_motion"] == "rotate_right"):
+        elif (msg["horizontal_motion"] == "rotate_right"):
             ICONS.CLOCKWISE.on(self.ui.clockwiseLabel)
             ICONS.ANTICLOCKWISE.off(self.ui.anticlockwiseLabel)
             ICONS.LEFT.off(self.ui.leftLabel)
             ICONS.FORWARD.off(self.ui.forwardLabel)
             ICONS.BACKWARD.off(self.ui.backwardLabel)
             ICONS.RIGHT.off(self.ui.rightLabel)
-        elif (motion["horizontal_motion"] == "rotate_left"):
+        elif (msg["horizontal_motion"] == "rotate_left"):
             ICONS.ANTICLOCKWISE.on(self.ui.anticlockwiseLabel)
             ICONS.CLOCKWISE.off(self.ui.clockwiseLabel)
             ICONS.LEFT.off(self.ui.leftLabel)
@@ -124,20 +134,15 @@ class ControlGui(QtWidgets.QMainWindow):
             ICONS.LEFT.off(self.ui.leftLabel)
             ICONS.ANTICLOCKWISE.off(self.ui.anticlockwiseLabel)
             ICONS.CLOCKWISE.off(self.ui.clockwiseLabel)
-
-        if (motion["vertical_motion"] == "up"):
+        if (msg["vertical_motion"] == "up"):
             ICONS.UP.on(self.ui.upLabel)
             ICONS.DOWN.off(self.ui.downLabel)
-
-        elif (motion["vertical_motion"] == "down"):
+        elif (msg["vertical_motion"] == "down"):
             ICONS.DOWN.on(self.ui.downLabel)
             ICONS.UP.off(self.ui.upLabel)
-
         else:
             ICONS.UP.off(self.ui.upLabel)
             ICONS.DOWN.off(self.ui.downLabel)
-        self.show_speed(int(motion["speed"]))
-        self.show_speed_progress(int(motion["speed"]))
 
     def show_speed(self, speed):
         if 0 < speed <= 25:
