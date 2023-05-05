@@ -1,7 +1,7 @@
 import os
 
 from PyQt5 import QtWidgets
-from PyQt5.QtCore import pyqtSlot, pyqtSignal, QTimer
+from PyQt5.QtCore import pyqtSlot, pyqtSignal, QTimer, QTime
 from PyQt5.QtGui import QPixmap
 from PyQt5.QtWidgets import QLabel
 from numpy import ndarray
@@ -37,6 +37,14 @@ class ControlGui(QtWidgets.QMainWindow):
         self.timer = QTimer()
         self.timer.timeout.connect(self.ping)
         self.timer.start(500)
+
+        self.time_timer = QTimer()
+        self.time = QTime(0, 0, 0)
+        self.time_timer.timeout.connect(self.progress)
+        self.counter=0
+
+        self.startTimerFlag = False
+
 
         # self.ui.mainCamLabel.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.mainCamLabel)
         # self.ui.cam2Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam2Label)
@@ -190,6 +198,59 @@ class ControlGui(QtWidgets.QMainWindow):
             print("Recording Stopped")
             ICONS.RECORD.off(self.ui.recordButton)
 
+
+    def startCircularTimer(self):
+        # TIMER IN MILLISECONDS
+        if not self.startTimerFlag:
+            self.time_timer.start(1000)
+            self.startTimerFlag = True
+
+    def restartCircularTimer(self):
+        self.counter = 0
+        self.progressBarValue(0)
+        self.time = QTime(0, 0, 0)
+        self.ui.timerNumberLabel.setText(self.time.toString("mm:ss"))
+
+    def progress(self):
+        # global jumper
+        value = self.counter
+        # global time
+        self.time = self.time.addSecs(1)
+        self.ui.timerNumberLabel.setText(self.time.toString("mm:ss" if self.time.hour() == 0 else "hh:mm:ss"))
+        if value >= 100: value = 1.000
+        self.progressBarValue(value)
+        if self.counter > 100:
+            self.timer.stop()
+        self.counter += 0.11
+
+    def stopCircularTimer(self):
+        self.time_timer.stop()
+        self.startTimerFlag = False
+
+    def progressBarValue(self, value):
+        # PROGRESSBAR STYLESHEET BASE
+        styleSheet = """
+               QFrame{
+               	border-radius: 90px;
+               	background-color: qconicalgradient(cx:0.5, cy:0.5, angle:90, stop:{STOP_1} rgba(255, 255, 255, 0), stop:{STOP_2} rgba({r}, {g}, {b}, 255));
+               }
+               """
+        progress = (100 - value) / 100.0
+        stop_1 = str(progress - 0.001)
+        stop_2 = str(progress)
+        newStylesheet = styleSheet.replace("{STOP_1}", stop_1).replace("{STOP_2}", stop_2).replace("{r}",
+                                                                                                   str(5)).replace(
+            "{g}", str(255)).replace("{b}", str(242))
+        if 0.32 < progress <= 0.67:
+            newStylesheet = styleSheet.replace("{STOP_1}", stop_1).replace("{STOP_2}", stop_2).replace("{r}",
+                                                                                                       str(253)).replace(
+                "{g}", str(191)).replace("{b}", str(30))
+        elif progress <= 0.33:
+            newStylesheet = styleSheet.replace("{STOP_1}", stop_1).replace("{STOP_2}", stop_2).replace("{r}",
+                                                                                                       str(255)).replace(
+                "{g}", str(0)).replace("{b}", str(0))
+        self.ui.circularBg.setStyleSheet(newStylesheet)
+
     def ping(self):
         success = self.ping_ip(self.raspberrypi_IP)
         if success:
@@ -199,12 +260,8 @@ class ControlGui(QtWidgets.QMainWindow):
 
 
     def ping_ip(self, host):
-        # return
-        # Option for the number of packets as a function of
-        param = '-n' if platform.system().lower()=='windows' else '-c'
-        # Building the command. Ex: "ping -c 1 google.com"
-        command = ['ping', param, '1', host]
-        return subprocess.call(command) == 0
+        return False
+
 
 
 

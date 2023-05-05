@@ -79,6 +79,10 @@ if __name__ == '__main__':
         cam5_thread.start()
 
     ui.ui.configurationsButton.clicked.connect(ui.configurationsBackEnd.show)
+    ui.ui.timerPlayButton.clicked.connect(ui.startCircularTimer)
+    ui.ui.timerRestartButton.clicked.connect(ui.restartCircularTimer)
+    ui.ui.timerPauseButton.clicked.connect(ui.stopCircularTimer)
+
     ui.configurationsBackEnd.ui.cancelButton.clicked.connect(ui.configurationsBackEnd.close)
     ui.configurationsBackEnd.ui.okButton.clicked.connect(ui.configurationsBackEnd.modify_cameras)
     ui.configurationsBackEnd.ui.okButton.clicked.connect(ui.configurationsBackEnd.close)

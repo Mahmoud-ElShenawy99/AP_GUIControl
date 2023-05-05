@@ -662,7 +662,7 @@ class Ui_MainWindow(object):
         self.gridLayout_3.setVerticalSpacing(4)
         self.gridLayout_3.setObjectName("gridLayout_3")
         self.timerPlayButton = QtWidgets.QPushButton(self.timerFrame)
-        self.timerPlayButton.setEnabled(False)
+        self.timerPlayButton.setEnabled(True)
         self.timerPlayButton.setMinimumSize(QtCore.QSize(48, 53))
         self.timerPlayButton.setMaximumSize(QtCore.QSize(41, 50))
         self.timerPlayButton.setStyleSheet("background-color: none;")
@@ -893,7 +893,7 @@ class Ui_MainWindow(object):
         self.floatLineEdit.setText(_translate("MainWindow", "     Waiting Messages"))
         self.floatLineEdit.setPlaceholderText(_translate("MainWindow", ">>"))
         self.floatLabel.setText(_translate("MainWindow", "Float Messages"))
-        self.timerNumberLabel.setText(_translate("MainWindow", "NUMBER"))
+        self.timerNumberLabel.setText(_translate("MainWindow", "00:00"))
         self.speedNameLabel.setText(_translate("MainWindow", "SPEED"))
         self.depthNameLabel.setText(_translate("MainWindow", "Depth"))
 
