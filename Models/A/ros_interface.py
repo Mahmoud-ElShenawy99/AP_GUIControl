@@ -5,6 +5,7 @@ from rclpy.node import Node
 import rclpy
 import os
 
+
 class RosThread(QThread):
     message_received = pyqtSignal(dict)
 
@@ -15,20 +16,21 @@ class RosThread(QThread):
     def run(self):
         rclpy.init()
         self.joy_node = rclpy.create_node("gui_state")
-        self.gui_state = {'horizontal_motion': "None", 'vertical_motion': "None", 'speed': 0, 'is_pump_on': False, 'leakage': False}
+        self.gui_state = {'horizontal_motion': "None", 'vertical_motion': "None", 'speed': 0, 'is_pump_on': False,
+                          'leakage': False}
         self.lateral_speeds = [25, 50, 70]
         self.rot_speeds = [20, 40, 60]
         self.vertical_speeds = [50, 70, 80]
         self.current_speed = 0
-        self.rot_flag = False 
+        self.rot_flag = False
         self.select_state = 0
 
-    # Subscribe to a topic and receive messages
+        # Subscribe to a topic and receive messages
         def mapper_callback(msg):
             self.map_keys(msg)
             self.get_state()
-            self.message_received.emit(self.gui_state)  
-        
+            self.message_received.emit(self.gui_state)
+
         def leak_callback(msg):
             # the leakage sensor is here
             pass
@@ -41,16 +43,16 @@ class RosThread(QThread):
     def get_state(self):
         if self.keys_mapped['LV_stick'] > 80:
             self.gui_state['horizontal_motion'] = 'forward'
-            self.rot_flag = False 
+            self.rot_flag = False
         elif self.keys_mapped['LV_stick'] < -80:
             self.gui_state['horizontal_motion'] = 'backward'
-            self.rot_flag = False 
+            self.rot_flag = False
         elif self.keys_mapped['LH_stick'] > 80:
             self.gui_state['horizontal_motion'] = 'right'
-            self.rot_flag = False 
+            self.rot_flag = False
         elif self.keys_mapped['LH_stick'] < -80:
             self.gui_state['horizontal_motion'] = 'left'
-            self.rot_flag = False 
+            self.rot_flag = False
         elif self.keys_mapped['RH_stick'] > 80:
             self.gui_state['horizontal_motion'] = 'rotate_right'
             self.rot_flag = True
@@ -66,7 +68,6 @@ class RosThread(QThread):
             self.gui_state['vertical_motion'] = 'down'
         else:
             self.gui_state['vertical_motion'] = None
-        
 
         if self.gui_state['horizontal_motion'] is not None and not self.rot_flag:
             self.gui_state['speed'] = self.lateral_speeds[self.current_speed]
@@ -105,7 +106,6 @@ class RosThread(QThread):
                 self.gui_state['is_pump_on'] = not self.gui_state['is_pump_on']
         else:
             self.gui_state['is_pump_on'] = False
-        
 
     def map_keys(self, joy_input):
         left_stick_h = int(joy_input._axes[0] * 100) * -1
@@ -115,14 +115,14 @@ class RosThread(QThread):
         left_trig = int(self.translate(joy_input._axes[2] * 100, 100, -100, 0, 100))
         right_trig = int(self.translate(joy_input._axes[5] * 100, 100, -100, 0, 100))
 
-        self.keys_mapped = {'L1': joy_input._buttons[4], 'R1': joy_input._buttons[5],  
-                            'L2': left_trig,             'R2': right_trig,             
+        self.keys_mapped = {'L1': joy_input._buttons[4], 'R1': joy_input._buttons[5],
+                            'L2': left_trig, 'R2': right_trig,
                             'L3': joy_input._buttons[9], 'R3': joy_input._buttons[10],
-                            'LV_stick': left_stick_v,    'RV_stick': right_stick_v,    
-                            'LH_stick': left_stick_h,    'RH_stick': right_stick_h,
-                            'select':joy_input._buttons[6]
+                            'LV_stick': left_stick_v, 'RV_stick': right_stick_v,
+                            'LH_stick': left_stick_h, 'RH_stick': right_stick_h,
+                            'select': joy_input._buttons[6]
                             }
-        
+
     def translate(self, value, leftMin, leftMax, rightMin, rightMax):
         leftSpan = leftMax - leftMin
         rightSpan = rightMax - rightMin
