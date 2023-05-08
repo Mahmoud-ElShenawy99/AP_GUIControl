@@ -82,8 +82,6 @@ class ControlGui(QtWidgets.QMainWindow):
 
 
     def show_rov_stats(self, msg: dict[str, str]):
-        print(msg)
-        print("Fda")
         if msg["is_pump_on"]:
             ICONS.PUMP.on(self.ui.pumpLabel)
         else:
@@ -262,6 +260,17 @@ class ControlGui(QtWidgets.QMainWindow):
         else:
             ICONS.RASPBERRY.off(self.ui.raspberryPiLabel)
 
+    def show_motion_esp(self,connected):
+        if connected:
+            ICONS.MOTION_ESP.on(self.ui.motionEspLabel)
+        else:
+            ICONS.MOTION_ESP.off(self.ui.motionEspLabel)
+
+    def show_aux_esp(self,connected):
+        if connected:
+            ICONS.AUX_ESP.on(self.ui.auxEspLabel)
+        else:
+            ICONS.AUX_ESP.off(self.ui.auxEspLabel)
 
     def receive_float(self,message):
         print(message)

@@ -11,6 +11,9 @@ from Resources.Files.JsonConfigFile import jsonConfigObject
 
 class SystemTest(QObject):
     pi_is_connected_signal = pyqtSignal(bool)
+    motion_esp_is_connected_signal = pyqtSignal(bool)
+    aux_esp_is_connected_signal = pyqtSignal(bool)
+
 
 
     def __init__(self):
@@ -20,25 +23,28 @@ class SystemTest(QObject):
         print(self.raspberrypi_IP)
 
     @pyqtSlot()
-    def ping_PI(self):
+    def test_system(self):
         while(True):
-            print("ping")
-            param = '-n' if platform.system().lower() == 'windows' else '-c'
-            # Building the command. Ex: "ping -c 1 google.com"
-            command = ['ping', param, '1', self.raspberrypi_IP]
-            result=subprocess.call(command)
-            if result == 0:
-                print("Connected")
-                self.pi_is_connected_signal.emit(True)
-            else:
-                print("npt")
-                self.pi_is_connected_signal.emit(False)
+            pi_stat=self.ping_pi()
+            self.pi_is_connected_signal.emit(True) if pi_stat else self.pi_is_connected_signal.emit(False)
+            motion_esp,aux_esp=self.test_esp()
+            self.motion_esp_is_connected_signal.emit(True) if motion_esp else self.motion_esp_is_connected_signal.emit(False)
+            self.aux_esp_is_connected_signal.emit(True) if aux_esp else self.aux_esp_is_connected_signal.emit(False)
             time.sleep(1)
 
-    def test_motion(self):
-        while(True):
-            print("test motion")
+    def ping_pi(self):
+        param = '-n' if platform.system().lower() == 'windows' else '-c'
+        command = ['ping', param, '1', self.raspberrypi_IP]
+        return subprocess.call(command)
 
-    def test_auxilary(self):
-        while(True):
-          print("test_Aux")
+
+    def test_esp(self):
+        ros_nodes = str(os.popen('ros2 node list').read())
+        aux=False
+        motion=False
+        if 'aux_esp' in ros_nodes:
+            aux=True
+        if 'motion_esp' in ros_nodes:
+            motion=True
+        return motion,aux
+
