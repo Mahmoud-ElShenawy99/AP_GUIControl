@@ -67,7 +67,7 @@ if __name__ == '__main__':
         cam2_worker.moveToThread(cam2_thread)
         cam2_thread.started.connect(cam2_worker.work)
         cam2_worker.changeCamPixmap.connect(ui.receive_frame)
-        ui.ui.recordButton.clicked.connect(cam2_worker.toggle_record)
+        # ui.ui.recordButton.clicked.connect(cam2_worker.toggle_record)
         cam2_worker.record_signal.connect(ui.toggle_record)
         ui.ui.screenshotButton.clicked.connect(cam2_worker.screenshot)
         cam2_thread.start()

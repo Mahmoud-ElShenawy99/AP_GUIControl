@@ -14,5 +14,5 @@ class Float(QObject):
     @pyqtSlot()
     def do_work(self):
         while(True):
-            self.float_messages.emit("test")
+            # self.float_messages.emit("test")
             time.sleep(2)

@@ -26,15 +26,16 @@ class SystemTest(QObject):
     def test_system(self):
         while(True):
             pi_stat=self.ping_pi()
-            self.pi_is_connected_signal.emit(True) if pi_stat else self.pi_is_connected_signal.emit(False)
+            print(pi_stat)
+            self.pi_is_connected_signal.emit(True) if pi_stat == 0 else self.pi_is_connected_signal.emit(False)
             motion_esp,aux_esp=self.test_esp()
+            print(motion_esp,aux_esp)
             self.motion_esp_is_connected_signal.emit(True) if motion_esp else self.motion_esp_is_connected_signal.emit(False)
             self.aux_esp_is_connected_signal.emit(True) if aux_esp else self.aux_esp_is_connected_signal.emit(False)
-            time.sleep(1)
 
     def ping_pi(self):
         param = '-n' if platform.system().lower() == 'windows' else '-c'
-        command = ['ping', param, '1', self.raspberrypi_IP]
+        command = ['ping', param, '1','-w','1', self.raspberrypi_IP]
         return subprocess.call(command)
 
 
