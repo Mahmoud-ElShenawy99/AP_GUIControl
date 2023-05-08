@@ -26,10 +26,8 @@ class SystemTest(QObject):
     def test_system(self):
         while(True):
             pi_stat=self.ping_pi()
-            print(pi_stat)
             self.pi_is_connected_signal.emit(True) if pi_stat == 0 else self.pi_is_connected_signal.emit(False)
             motion_esp,aux_esp=self.test_esp()
-            print(motion_esp,aux_esp)
             self.motion_esp_is_connected_signal.emit(True) if motion_esp else self.motion_esp_is_connected_signal.emit(False)
             self.aux_esp_is_connected_signal.emit(True) if aux_esp else self.aux_esp_is_connected_signal.emit(False)
 

@@ -20,6 +20,7 @@ import subprocess  # For executing a shell command
 
 class ControlGui(QtWidgets.QMainWindow):
     mission_one_signal = pyqtSignal(dict)
+    pid_signal=pyqtSignal()
 
     def __init__(self, parent=None):
         QtWidgets.QMainWindow.__init__(self, parent)
@@ -38,10 +39,10 @@ class ControlGui(QtWidgets.QMainWindow):
         self.time = QTime(0, 0, 0)
         self.time_timer.timeout.connect(self.progress)
         self.counter=0
-
         self.startTimerFlag = False
 
-
+        self.PID=False
+        self.ui.PIDButton.clicked.connect(self.toggle_PID)
         # self.ui.mainCamLabel.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.mainCamLabel)
         # self.ui.cam2Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam2Label)
         # self.ui.cam3Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam3Label)
@@ -52,6 +53,10 @@ class ControlGui(QtWidgets.QMainWindow):
             self.camMap[cam] = lbl
             lbl.setObjectName(cam)
             self.disconnect_cam(cam)
+
+        self.style_button = "color: rgb(255, 255, 255);border: 2px solid white;border-radius: 25px;"
+        self.style_off = self.style_button + "background-color: rgb(2, 89, 168);"
+        self.style_on = self.style_button + "background-color:rgb(254,200,23);"
 
     # def switch_cams(self, lbl):
     #     main_lbl = self.ui.mainCamLabel
@@ -271,6 +276,16 @@ class ControlGui(QtWidgets.QMainWindow):
             ICONS.AUX_ESP.on(self.ui.auxEspLabel)
         else:
             ICONS.AUX_ESP.off(self.ui.auxEspLabel)
+
+    def toggle_PID(self):
+        if self.PID:
+            self.PID=False
+            self.pid_signal.emit()
+            self.ui.PIDButton.setStyleSheet(self.style_off)
+        else:
+            self.PID=True
+            self.pid_signal.emit()
+            self.ui.PIDButton.setStyleSheet(self.style_on)
 
     def receive_float(self,message):
         print(message)

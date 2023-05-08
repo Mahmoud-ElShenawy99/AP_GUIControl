@@ -35,9 +35,6 @@ if __name__ == '__main__':
 
     #test system
     ping_pi_thread=QThread()
-    motion_esp_thread=QThread()
-    aux_esp_thread=QThread()
-
     underwater_system_test=SystemTest()
     underwater_system_test.moveToThread(ping_pi_thread)
     underwater_system_test.pi_is_connected_signal.connect(ui.show_pi_stat)
@@ -48,6 +45,7 @@ if __name__ == '__main__':
 
 
 
+    ui.pid_signal.connect(ros_node.toggle_pid)
 
     os.mkdir("Resources/Data/%s" % datetime.now().strftime("%d-%m-%y %H'%M'%S"))
     if cams['right'].get("Enabled"):
