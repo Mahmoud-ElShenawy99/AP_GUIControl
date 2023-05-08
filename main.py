@@ -40,16 +40,10 @@ if __name__ == '__main__':
 
     underwater_system_test=SystemTest()
     underwater_system_test.moveToThread(ping_pi_thread)
-    # underwater_system_test.moveToThread(motion_esp_thread)
-    # underwater_system_test.moveToThread(aux_esp_thread)
-
     underwater_system_test.pi_is_connected_signal.connect(ui.show_pi_stat)
-    ping_pi_thread.started.connect(underwater_system_test.ping_PI)
-    # motion_esp_thread.started.connect(underwater_system_test.test_motion)
-    # aux_esp_thread.started.connect(underwater_system_test.test_auxilary)
-    #
-    # aux_esp_thread.start()
-    # motion_esp_thread.start()
+    underwater_system_test.motion_esp_is_connected_signal.connect(ui.show_motion_esp)
+    underwater_system_test.aux_esp_is_connected_signal.connect(ui.show_aux_esp)
+    ping_pi_thread.started.connect(underwater_system_test.test_system)
     ping_pi_thread.start()
 
 
