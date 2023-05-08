@@ -1552,7 +1552,7 @@ border-radius:80px;</string>
               <item row="2" column="1">
                <widget class="QPushButton" name="timerPlayButton">
                 <property name="enabled">
-                 <bool>false</bool>
+                 <bool>true</bool>
                 </property>
                 <property name="minimumSize">
                  <size>
@@ -1675,7 +1675,7 @@ border-radius:80px;</string>
 background-color: none;</string>
                 </property>
                 <property name="text">
-                 <string>NUMBER</string>
+                 <string>00:00</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignCenter</set>

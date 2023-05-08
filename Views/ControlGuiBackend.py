@@ -27,16 +27,12 @@ class ControlGui(QtWidgets.QMainWindow):
         self.ui.setupUi(self)
         self.configurationsBackEnd = Configurations(self)
         self.record_flag=False
-        self.raspberrypi_IP=jsonConfigObject.get_raspberryPI()["Address"]
         # Setting Up Icons.
         self.no_camera_icon = QPixmap("Resources/Icons/Indicators/NoCamera.png")
         self.ui.logoLabel.setPixmap(QPixmap("Resources/pAP.png"))
         cams = jsonConfigObject.get_cameras()
         self.camLabels = [self.ui.leftCameraLabel, self.ui.rightCameraLabel]
         self.camMap = {}
-        self.timer = QTimer()
-        self.timer.timeout.connect(self.ping)
-        self.timer.start(500)
 
         self.time_timer = QTimer()
         self.time = QTime(0, 0, 0)
@@ -260,20 +256,15 @@ class ControlGui(QtWidgets.QMainWindow):
                 "{g}", str(0)).replace("{b}", str(0))
         self.ui.circularBg.setStyleSheet(newStylesheet)
 
-    def ping(self):
-        return 
-        success = self.ping_ip(self.raspberrypi_IP)
-        if success:
+    def show_pi_stat(self,connected):
+        if connected:
             ICONS.RASPBERRY.on(self.ui.raspberryPiLabel)
         else:
             ICONS.RASPBERRY.off(self.ui.raspberryPiLabel)
 
 
-    def ping_ip(self, host):
-        return False
-
-
-
+    def receive_float(self,message):
+        print(message)
 
 
 
