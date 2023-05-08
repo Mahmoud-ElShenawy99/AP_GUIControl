@@ -26,12 +26,12 @@
   },
   "Cameras": {
     "right": {
-      "Address": "rtsp://admin:12345678@192.168.1.170:554/ch01/0/",
+      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
       "Enabled": true
     },
     "left": {
-      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
-      "Enabled": true
+      "Address": "rtsp://admin:12345678@192.168.1.170:554/ch01/0/",
+      "Enabled": true 
     },
     "cam3": {
       "Address": 0,

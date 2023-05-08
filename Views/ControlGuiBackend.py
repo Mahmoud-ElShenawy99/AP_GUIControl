@@ -71,7 +71,11 @@ class ControlGui(QtWidgets.QMainWindow):
 
     @pyqtSlot(ndarray, str)
     def receive_frame(self, frame, cam_name):
-        frame=cv2.rotate(frame,cv2.ROTATE_180)
+        if cam_name == 'left':
+            frame = cv2.rotate(frame,cv2.ROTATE_180)
+            frame = cv2.flip(frame, 1)
+        if cam_name == 'right':
+            frame = cv2.flip(frame, 1)
         label: 'QLabel' = self.camMap[cam_name]
         set_label_img(frame, label)
 
@@ -257,6 +261,7 @@ class ControlGui(QtWidgets.QMainWindow):
         self.ui.circularBg.setStyleSheet(newStylesheet)
 
     def ping(self):
+        return 
         success = self.ping_ip(self.raspberrypi_IP)
         if success:
             ICONS.RASPBERRY.on(self.ui.raspberryPiLabel)
