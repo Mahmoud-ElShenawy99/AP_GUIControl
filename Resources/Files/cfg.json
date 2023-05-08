@@ -26,11 +26,11 @@
   },
   "Cameras": {
     "right": {
-      "Address": "rtsp://admin:12345678@192.168.1.170:554/ch01/0/",
-      "Enabled": true
+      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
+      "Enabled": false
     },
     "left": {
-      "Address": "rtsp://admin:12345678@192.168.1.168:554/ch01/0/",
+      "Address": 0,
       "Enabled": true
     },
     "cam3": {
@@ -74,8 +74,7 @@
     "path": "alaa",
     "ID": "samanda"
   },
-
   "RaspberryPI": {
-  "Address": "192.168.1.33"
+    "Address": "192.168.1.33"
   }
 }
