@@ -315,7 +315,7 @@ class Ui_MainWindow(object):
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.indicatorsFrame.sizePolicy().hasHeightForWidth())
         self.indicatorsFrame.setSizePolicy(sizePolicy)
-        self.indicatorsFrame.setMinimumSize(QtCore.QSize(90, 184))
+        self.indicatorsFrame.setMinimumSize(QtCore.QSize(90, 155))
         self.indicatorsFrame.setStyleSheet("background-color: rgba(2, 36, 61, 0.6);\n"
 "border-color: rgb(255, 255, 255);\n"
 "border-radius: 25px;\n"
@@ -551,12 +551,17 @@ class Ui_MainWindow(object):
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.floatLineEdit.sizePolicy().hasHeightForWidth())
         self.floatLineEdit.setSizePolicy(sizePolicy)
-        self.floatLineEdit.setMinimumSize(QtCore.QSize(762, 51))
-        self.floatLineEdit.setMaximumSize(QtCore.QSize(765, 50))
+        self.floatLineEdit.setMinimumSize(QtCore.QSize(762, 65))
+        self.floatLineEdit.setMaximumSize(QtCore.QSize(765, 80))
         font = QtGui.QFont()
-        font.setPointSize(12)
+        font.setFamily("MS Shell Dlg 2")
+        font.setPointSize(20)
+        font.setBold(False)
+        font.setItalic(False)
+        font.setWeight(10)
         self.floatLineEdit.setFont(font)
         self.floatLineEdit.setStyleSheet("background-color: rgba(2, 36, 61, 0.6);\n"
+"font: 80 20pt \"MS Shell Dlg 2\";\n"
 "color: rgb(255, 255, 255);\n"
 "border-color: rgb(255, 255, 255);\n"
 "border-radius: 25px;\n"
@@ -570,16 +575,18 @@ class Ui_MainWindow(object):
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.floatLabel.sizePolicy().hasHeightForWidth())
         self.floatLabel.setSizePolicy(sizePolicy)
-        self.floatLabel.setMinimumSize(QtCore.QSize(351, 48))
-        self.floatLabel.setMaximumSize(QtCore.QSize(451, 50))
+        self.floatLabel.setMinimumSize(QtCore.QSize(250, 65))
+        self.floatLabel.setMaximumSize(QtCore.QSize(350, 80))
         font = QtGui.QFont()
-        font.setPointSize(12)
-        font.setBold(True)
-        font.setItalic(True)
-        font.setWeight(75)
+        font.setFamily("MS Shell Dlg 2")
+        font.setPointSize(20)
+        font.setBold(False)
+        font.setItalic(False)
+        font.setWeight(9)
         self.floatLabel.setFont(font)
         self.floatLabel.setStyleSheet("background-color: rgb(5, 54, 92);\n"
-"border-radius:25px;\n"
+"border-radius:22px;\n"
+"font: 75 20pt \"MS Shell Dlg 2\";\n"
 "border: 2px solid #fdbf1e;\n"
 "color:white;\n"
 "")
