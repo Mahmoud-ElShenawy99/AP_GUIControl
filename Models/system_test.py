@@ -5,6 +5,8 @@ import time
 import subprocess
 import platform    # For getting the operating system name
 import subprocess  # For executing a shell command
+from multiprocessing import Process
+
 
 from Resources.Files.JsonConfigFile import jsonConfigObject
 
@@ -20,13 +22,18 @@ class SystemTest(QObject):
         super().__init__()
         print("System Initialzed")
         self.raspberrypi_IP = jsonConfigObject.get_raspberryPI()["Address"]
+        self.p = Process(target=self.run_ros)
+        self.first_launch = True
         print(self.raspberrypi_IP)
 
     @pyqtSlot()
     def test_system(self):
         return
         while(True):
-            pi_stat=self.ping_pi()
+            pi_stat=self.ping_pi() 
+            if pi_stat == 0 and self.first_launch:
+                self.p.start()
+                self.first_launch = False
             self.pi_is_connected_signal.emit(True) if pi_stat == 0 else self.pi_is_connected_signal.emit(False)
             motion_esp,aux_esp=self.test_esp()
             self.motion_esp_is_connected_signal.emit(True) if motion_esp else self.motion_esp_is_connected_signal.emit(False)
@@ -37,6 +44,9 @@ class SystemTest(QObject):
         param = '-n' if platform.system().lower() == 'windows' else '-c'
         command = ['ping', param, '1','-w','1', self.raspberrypi_IP]
         return subprocess.call(command)
+    
+    def run_ros(self):
+        subprocess.run(["ros2", "launch", "controller", "startup.launch.py"])
 
 
     def test_esp(self):

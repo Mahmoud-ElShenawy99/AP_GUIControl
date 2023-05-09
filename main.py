@@ -10,16 +10,8 @@ from Views.ControlGuiBackend import ControlGui
 from Resources.Files.JsonConfigFile import jsonConfigObject
 from Models.float import Float
 from Models.system_test import SystemTest
-import subprocess
-from multiprocessing import Process
-from PyQt5.QtCore import Qt
-
-def run_ros():
-    subprocess.run(["ros2", "launch", "controller", "startup.launch.py"])
 
 if __name__ == '__main__':
-    p = Process(target=run_ros)
-    p.start()
     app = QtWidgets.QApplication(sys.argv)
     ICONS.load()
     ui = ControlGui()
@@ -36,7 +28,7 @@ if __name__ == '__main__':
     #Float
     float_thread=QThread()
     float=Float()
-    float.float_messages.connect(ui.receive_float )
+    float.float_messages.connect(ui.receive_float)
     float.moveToThread(float_thread)
     float_thread.started.connect(float.do_work)
     float_thread.start()
