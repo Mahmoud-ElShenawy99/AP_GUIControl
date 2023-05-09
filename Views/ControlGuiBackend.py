@@ -289,6 +289,3 @@ class ControlGui(QtWidgets.QMainWindow):
 
     def receive_float(self,message):
         print(message)
-
-
-

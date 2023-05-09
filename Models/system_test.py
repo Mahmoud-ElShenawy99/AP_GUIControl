@@ -32,6 +32,7 @@ class SystemTest(QObject):
             self.aux_esp_is_connected_signal.emit(True) if aux_esp else self.aux_esp_is_connected_signal.emit(False)
 
     def ping_pi(self):
+        # return True
         param = '-n' if platform.system().lower() == 'windows' else '-c'
         command = ['ping', param, '1','-w','1', self.raspberrypi_IP]
         return subprocess.call(command)
