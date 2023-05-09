@@ -28,7 +28,6 @@ class SystemTest(QObject):
 
     @pyqtSlot()
     def test_system(self):
-        return
         while(True):
             pi_stat=self.ping_pi() 
             if pi_stat == 0 and self.first_launch:

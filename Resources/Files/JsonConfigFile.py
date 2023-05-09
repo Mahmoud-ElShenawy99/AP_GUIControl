@@ -36,6 +36,8 @@ class JsonConfigFile(object):
 
     def get_thruster(self):
         return self.Configurations.get("Thrusters", "no such key")
+    def get_float(self):
+        return self.Configurations.get("Float", "no such key")
 
     def get_boot(self):
         return self.Configurations.get("BootLoader", "no such key")

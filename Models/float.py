@@ -6,6 +6,8 @@ import asyncio
 import aiohttp
 from bs4 import BeautifulSoup
 
+from Resources.Files.JsonConfigFile import jsonConfigObject
+
 
 class Float(QObject):
     float_messages = pyqtSignal(str)
@@ -13,6 +15,7 @@ class Float(QObject):
     def __init__(self):
         super().__init__()
         print("Float Initialized")
+        self.esp_ip = jsonConfigObject.get_float()["Address"]
 
     def fetch(self,url):
         response = requests.get(url, timeout=5)
@@ -21,7 +24,7 @@ class Float(QObject):
 
     @pyqtSlot()
     def do_work(self):
-        url = "http://192.168.1.3/"
+        url = "http://"+str(self.esp_ip)+"/"
         while True:
             try:
                 response = self.fetch(url)
