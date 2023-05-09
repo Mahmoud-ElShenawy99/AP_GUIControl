@@ -13,6 +13,7 @@ from Utils import set_label_img
 from Views.ControlGui import Ui_MainWindow
 from Resources.Files.JsonConfigFile import jsonConfigObject
 
+
 import platform    # For getting the operating system name
 import subprocess  # For executing a shell command
 
@@ -20,7 +21,7 @@ import subprocess  # For executing a shell command
 
 class ControlGui(QtWidgets.QMainWindow):
     mission_one_signal = pyqtSignal(dict)
-    pid_signal=pyqtSignal()
+    pid_signal=pyqtSignal(int)
 
     def __init__(self, parent=None):
         QtWidgets.QMainWindow.__init__(self, parent)
@@ -280,11 +281,13 @@ class ControlGui(QtWidgets.QMainWindow):
     def toggle_PID(self):
         if self.PID:
             self.PID=False
-            self.pid_signal.emit()
+            self.pid_signal.emit(1)
+            # ros_node.toggle_pid()
             self.ui.PIDButton.setStyleSheet(self.style_off)
         else:
             self.PID=True
-            self.pid_signal.emit()
+            self.pid_signal.emit(1)
+            # ros_node.toggle_pid()
             self.ui.PIDButton.setStyleSheet(self.style_on)
 
     def receive_float(self,message):
