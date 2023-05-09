@@ -288,4 +288,4 @@ class ControlGui(QtWidgets.QMainWindow):
             self.ui.PIDButton.setStyleSheet(self.style_on)
 
     def receive_float(self,message):
-        print(message)
+        self.ui.floatLineEdit.setText("   "+ str(message))

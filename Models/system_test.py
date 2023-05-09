@@ -24,6 +24,7 @@ class SystemTest(QObject):
 
     @pyqtSlot()
     def test_system(self):
+        return
         while(True):
             pi_stat=self.ping_pi()
             self.pi_is_connected_signal.emit(True) if pi_stat == 0 else self.pi_is_connected_signal.emit(False)
