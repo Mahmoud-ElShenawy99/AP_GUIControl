@@ -1,4 +1,4 @@
-from PyQt5.QtCore import QThread, pyqtSignal
+from PyQt5.QtCore import QThread, pyqtSignal, pyqtSlot
 from sensor_msgs.msg import Joy
 from std_msgs.msg import Int16
 from std_msgs.msg import Empty
@@ -16,11 +16,11 @@ class RosThread(QThread):
 
 
     def run(self):
-        rclpy.init()
+        # rclpy.init()
         self.joy_node = rclpy.create_node("gui_state")
         self.gui_state = {'horizontal_motion': "None", 'vertical_motion': "None", 'speed': 0, 'is_pump_on': False,
                           'leakage': False}
-        self.lateral_speeds = [25, 50, 70]
+        self.lateral_speeds = [25, 50, 90]
         self.rot_speeds = [20, 40, 60]
         self.vertical_speeds = [50, 70, 80]
         self.current_speed = 0
@@ -34,12 +34,7 @@ class RosThread(QThread):
             self.get_state()
             self.message_received.emit(self.gui_state)
     
-        def leak_callback(msg):
-            # the leakage sensor is here
-            pass
-    
         self.joy_node.create_subscription(Joy, 'joy', mapper_callback, 10)
-        self.joy_node.create_subscription(Int16, 'leakage', leak_callback, 10)
         self.joy_publisher = self.joy_node.create_publisher(Empty, 'pid_toggle', 10)
         rclpy.spin(self.joy_node)
     
@@ -137,6 +132,7 @@ class RosThread(QThread):
             self.node.destroy_node()
             rclpy.shutdown()
 
+    @pyqtSlot(int)
     def toggle_pid(self):
         msg = Empty()
         self.joy_publisher.publish(msg)

@@ -73,11 +73,7 @@ class ControlGui(QtWidgets.QMainWindow):
 
     @pyqtSlot(ndarray, str)
     def receive_frame(self, frame, cam_name):
-        if cam_name == 'left':
-            frame = cv2.rotate(frame,cv2.ROTATE_180)
-            frame = cv2.flip(frame, 1)
-        if cam_name == 'right':
-            frame = cv2.flip(frame, 1)
+        frame = cv2.rotate(frame,cv2.ROTATE_180)
         label: 'QLabel' = self.camMap[cam_name]
         set_label_img(frame, label)
 
