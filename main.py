@@ -2,7 +2,7 @@ import os
 import sys
 from datetime import datetime
 from Models.A.ros_interface import RosThread
-from PyQt5 import QtWidgets
+from PyQt5 import QtWidgets, QtCore
 from PyQt5.QtCore import QThread
 from Models.Camera.CameraWorker import CameraWorker
 from Resources.Files.ICONS import ICONS
@@ -10,8 +10,11 @@ from Views.ControlGuiBackend import ControlGui
 from Resources.Files.JsonConfigFile import jsonConfigObject
 from Models.float import Float
 from Models.system_test import SystemTest
+from Models.A.pid_ros_interface import PIDRosThread
+import rclpy
 
 if __name__ == '__main__':
+    rclpy.init()
     app = QtWidgets.QApplication(sys.argv)
     ICONS.load()
     ui = ControlGui()
@@ -24,7 +27,15 @@ if __name__ == '__main__':
     ros_node.moveToThread(ros_thread)
     ros_thread.started.connect(ros_node.run)
     ros_thread.start()
+    
 
+    #ros
+    ros_send_thread=QThread()
+    ros_send_node = PIDRosThread()
+    ros_send_node.moveToThread(ros_send_thread)
+    ros_send_thread.started.connect(ros_send_node.run)
+    ros_send_thread.start()
+    
     #Float
     float_thread=QThread()
     float=Float()
@@ -33,6 +44,7 @@ if __name__ == '__main__':
     float_thread.started.connect(float.do_work)
     float_thread.start()
 
+    ui.pid_signal.connect(ros_send_node.toggle_pid)
 
     #test system
     ping_pi_thread=QThread()
@@ -44,9 +56,6 @@ if __name__ == '__main__':
     ping_pi_thread.started.connect(underwater_system_test.test_system)
     ping_pi_thread.start()
 
-
-
-    ui.pid_signal.connect(ros_node.toggle_pid)
 
     os.mkdir("Resources/Data/%s" % datetime.now().strftime("%d-%m-%y %H'%M'%S"))
     if cams['right'].get("Enabled"):
@@ -66,8 +75,8 @@ if __name__ == '__main__':
         cam2_worker.moveToThread(cam2_thread)
         cam2_thread.started.connect(cam2_worker.work)
         cam2_worker.changeCamPixmap.connect(ui.receive_frame)
-        # ui.ui.recordButton.clicked.connect(cam2_worker.toggle_record)
-        cam2_worker.record_signal.connect(ui.toggle_record)
+        ui.ui.recordButton.clicked.connect(cam2_worker.toggle_record)
+        # cam2_worker.record_signal.connect(ui.toggle_record)
         ui.ui.screenshotButton.clicked.connect(cam2_worker.screenshot)
         cam2_thread.start()
 
