@@ -20,7 +20,7 @@ class Float(QObject):
 
     @pyqtSlot()
     def do_work(self):
-        url = "http://"+str(self.esp_ip)+"/"
+        url = "http://"+str(self.esp_ip)+"/" 
         while True:
             try:
                 response = self.fetch(url)
@@ -28,7 +28,16 @@ class Float(QObject):
                 p_tag = soup.find('p')
                 h1_tag=soup.find('h1')
                 h2_tag=soup.find('h2')
-                content=str(h1_tag.text)+" "+str(p_tag.text)+ " "+str(h2_tag.text)
+                h3_tag=soup.find('h3')
+                if str(h3_tag.text)[4:5]=="0":
+                    state="Going Down"
+                if str(h3_tag.text)[4:5]=="1":
+                    state="Float is Down"
+                if str(h3_tag.text)[4:5]=="2":
+                    state="Going Up"
+                if str(h3_tag.text)[4:5]=="3":
+                    state="Float is up"
+                content=str(h3_tag.text)[:4]+" " +str(h3_tag.text)[5:]+"\t"+"State" +" "+state
                 self.float_messages.emit(str(content))
             except requests.Timeout:
                 self.float_messages.emit("Waitting For float Messages")

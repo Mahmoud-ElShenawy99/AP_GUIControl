@@ -45,7 +45,7 @@ if __name__ == '__main__':
     float_thread.start()
 
     ui.pid_signal.connect(ros_send_node.toggle_pid)
-
+    ui.ui.floatButton.clicked.connect(ui.toggle_float)
     #test system
     ping_pi_thread=QThread()
     underwater_system_test=SystemTest()
