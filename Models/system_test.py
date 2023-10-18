@@ -22,7 +22,7 @@ class SystemTest(QObject):
         super().__init__()
         print("System Initialzed")
         self.raspberrypi_IP = jsonConfigObject.get_raspberryPI()["Address"]
-        self.p = Process(target=self.run_ros)
+        self.p = Process(target=self.run_ros)   
         self.first_launch = True
         print(self.raspberrypi_IP)
 
@@ -30,6 +30,7 @@ class SystemTest(QObject):
     def test_system(self):
         while(True):
             pi_stat=self.ping_pi() 
+            print(f'----------{pi_stat}---------------------------')
             if pi_stat == 0 and self.first_launch:
                 self.p.start()
                 self.first_launch = False
@@ -45,6 +46,7 @@ class SystemTest(QObject):
         return subprocess.call(command)
     
     def run_ros(self):
+        print('hellooooooooooooooo')
         subprocess.run(["ros2", "launch", "controller", "startup.launch.py"])
 
 

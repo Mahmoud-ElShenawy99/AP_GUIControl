@@ -12,6 +12,7 @@ import cv2
 from Utils import set_label_img
 from Views.ControlGui import Ui_MainWindow
 from Resources.Files.JsonConfigFile import jsonConfigObject
+import requests
 
 
 import platform    # For getting the operating system name
@@ -41,9 +42,10 @@ class ControlGui(QtWidgets.QMainWindow):
         self.time_timer.timeout.connect(self.progress)
         self.counter=0
         self.startTimerFlag = False
-
+        self.esp_ip = jsonConfigObject.get_float()["Address"]
         self.PID=False
         self.ui.PIDButton.clicked.connect(self.toggle_PID)
+        self.float_on=False
         # self.ui.mainCamLabel.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.mainCamLabel)
         # self.ui.cam2Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam2Label)
         # self.ui.cam3Label.mouseDoubleClickEvent = lambda _: self.switch_cams(self.ui.cam3Label)
@@ -73,7 +75,7 @@ class ControlGui(QtWidgets.QMainWindow):
 
     @pyqtSlot(ndarray, str)
     def receive_frame(self, frame, cam_name):
-        frame = cv2.rotate(frame,cv2.ROTATE_180)
+        # frame = cv2.rotate(frame,cv2.ROTATE_180)
         label: 'QLabel' = self.camMap[cam_name]
         set_label_img(frame, label)
 
@@ -288,3 +290,13 @@ class ControlGui(QtWidgets.QMainWindow):
 
     def receive_float(self,message):
         self.ui.floatLineEdit.setText("   "+ str(message))
+    
+    def toggle_float(self):
+        print("inside")
+        try:
+            esp_url = "http://"+self.esp_ip+"/signal"
+            response = requests.post(esp_url, data={'signal':0 })
+            self.ui.floatButton.setStyleSheet(self.style_on)
+            self.ui.floatLabel.setText("Strt"+response.text)
+        except:
+            self.ui.floatLabel.setText("Failed")
